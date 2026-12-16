@@ -1,0 +1,470 @@
+[
+ {
+  "id": "squat",
+  "name": "Squat",
+  "cat": "force",
+  "frames": 16,
+  "w": 185,
+  "h": 366,
+  "file": "squat.webp"
+ },
+ {
+  "id": "squat_1j",
+  "name": "Squat sur une jambe",
+  "cat": "force",
+  "frames": 16,
+  "w": 226,
+  "h": 363,
+  "file": "squat_1j.webp"
+ },
+ {
+  "id": "chaise_1j",
+  "name": "Chaise sur une jambe",
+  "cat": "force",
+  "frames": 16,
+  "w": 343,
+  "h": 354,
+  "file": "chaise_1j.webp"
+ },
+ {
+  "id": "step_up",
+  "name": "Montée sur box",
+  "cat": "force",
+  "frames": 20,
+  "w": 235,
+  "h": 382,
+  "file": "step_up.webp"
+ },
+ {
+  "id": "step_down",
+  "name": "Step down lent",
+  "cat": "excentrique",
+  "frames": 16,
+  "w": 194,
+  "h": 384,
+  "file": "step_down.webp"
+ },
+ {
+  "id": "fente_avant",
+  "name": "Fente avant",
+  "cat": "force",
+  "frames": 20,
+  "w": 236,
+  "h": 380,
+  "file": "fente_avant.webp"
+ },
+ {
+  "id": "fente_arriere",
+  "name": "Fente arrière",
+  "cat": "force",
+  "frames": 20,
+  "w": 259,
+  "h": 378,
+  "file": "fente_arriere.webp"
+ },
+ {
+  "id": "fente_laterale",
+  "name": "Fente latérale",
+  "cat": "lateral",
+  "frames": 20,
+  "w": 267,
+  "h": 334,
+  "file": "fente_laterale.webp"
+ },
+ {
+  "id": "bulgare",
+  "name": "Squat bulgare",
+  "cat": "force",
+  "frames": 16,
+  "w": 378,
+  "h": 366,
+  "file": "bulgare.webp"
+ },
+ {
+  "id": "rdl_1j",
+  "name": "Soulevé de terre sur une jambe",
+  "cat": "force",
+  "frames": 16,
+  "w": 395,
+  "h": 366,
+  "file": "rdl_1j.webp"
+ },
+ {
+  "id": "hip_thrust",
+  "name": "Hip thrust",
+  "cat": "force",
+  "frames": 16,
+  "w": 376,
+  "h": 236,
+  "file": "hip_thrust.webp"
+ },
+ {
+  "id": "pont_1j",
+  "name": "Pont fessier sur une jambe",
+  "cat": "force",
+  "frames": 16,
+  "w": 420,
+  "h": 146,
+  "file": "pont_1j.webp"
+ },
+ {
+  "id": "nordic",
+  "name": "Nordic hamstring",
+  "cat": "excentrique",
+  "frames": 20,
+  "w": 415,
+  "h": 234,
+  "file": "nordic.webp"
+ },
+ {
+  "id": "chaise_mur",
+  "name": "Chaise au mur",
+  "cat": "isometrique",
+  "frames": 16,
+  "w": 224,
+  "h": 353,
+  "file": "chaise_mur.webp"
+ },
+ {
+  "id": "mollets",
+  "name": "Mollets debout",
+  "cat": "force",
+  "frames": 16,
+  "w": 101,
+  "h": 404,
+  "file": "mollets.webp"
+ },
+ {
+  "id": "squat_saute",
+  "name": "Squat sauté",
+  "cat": "pliometrie",
+  "frames": 20,
+  "w": 199,
+  "h": 378,
+  "file": "squat_saute.webp"
+ },
+ {
+  "id": "drop_jump",
+  "name": "Drop jump",
+  "cat": "pliometrie",
+  "frames": 24,
+  "w": 269,
+  "h": 389,
+  "file": "drop_jump.webp"
+ },
+ {
+  "id": "box_jump",
+  "name": "Box jump",
+  "cat": "pliometrie",
+  "frames": 22,
+  "w": 320,
+  "h": 388,
+  "file": "box_jump.webp"
+ },
+ {
+  "id": "skater_jump",
+  "name": "Skater jump",
+  "cat": "lateral",
+  "frames": 24,
+  "w": 282,
+  "h": 312,
+  "file": "skater_jump.webp"
+ },
+ {
+  "id": "sauts_lateraux",
+  "name": "Sauts latéraux pieds joints",
+  "cat": "lateral",
+  "frames": 20,
+  "w": 239,
+  "h": 360,
+  "file": "sauts_lateraux.webp"
+ },
+ {
+  "id": "reception_1j",
+  "name": "Réception sur une jambe tenue",
+  "cat": "reception",
+  "frames": 18,
+  "w": 204,
+  "h": 340,
+  "file": "reception_1j.webp"
+ },
+ {
+  "id": "planche",
+  "name": "Planche",
+  "cat": "gainage",
+  "frames": 12,
+  "w": 424,
+  "h": 76,
+  "file": "planche.webp"
+ },
+ {
+  "id": "planche_laterale",
+  "name": "Planche latérale",
+  "cat": "gainage",
+  "frames": 16,
+  "w": 389,
+  "h": 221,
+  "file": "planche_laterale.webp"
+ },
+ {
+  "id": "pallof",
+  "name": "Pallof press",
+  "cat": "anti-rotation",
+  "frames": 16,
+  "w": 227,
+  "h": 307,
+  "file": "pallof.webp"
+ },
+ {
+  "id": "hollow",
+  "name": "Hollow body",
+  "cat": "gainage",
+  "frames": 12,
+  "w": 421,
+  "h": 129,
+  "file": "hollow.webp"
+ },
+ {
+  "id": "dead_bug",
+  "name": "Dead bug",
+  "cat": "gainage",
+  "frames": 20,
+  "w": 366,
+  "h": 172,
+  "file": "dead_bug.webp"
+ },
+ {
+  "id": "bird_dog",
+  "name": "Bird dog",
+  "cat": "gainage",
+  "frames": 20,
+  "w": 333,
+  "h": 190,
+  "file": "bird_dog.webp"
+ },
+ {
+  "id": "rotation_elastique",
+  "name": "Rotation du buste à l'élastique",
+  "cat": "rotation",
+  "frames": 18,
+  "w": 313,
+  "h": 276,
+  "file": "rotation_elastique.webp"
+ },
+ {
+  "id": "mobilite_cheville",
+  "name": "Mobilité de cheville genou au mur",
+  "cat": "mobilite",
+  "frames": 16,
+  "w": 242,
+  "h": 369,
+  "file": "mobilite_cheville.webp"
+ },
+ {
+  "id": "mobilite_hanche",
+  "name": "Fente de mobilité des hanches",
+  "cat": "mobilite",
+  "frames": 16,
+  "w": 393,
+  "h": 316,
+  "file": "mobilite_hanche.webp"
+ },
+ {
+  "id": "copenhagen",
+  "name": "Copenhagen (adducteurs)",
+  "cat": "adducteurs",
+  "frames": 16,
+  "w": 393,
+  "h": 154,
+  "file": "copenhagen.webp"
+ },
+ {
+  "id": "saut_longueur_1j",
+  "name": "Saut en longueur sur une jambe",
+  "cat": "horizontal",
+  "frames": 22,
+  "w": 406,
+  "h": 304,
+  "file": "saut_longueur_1j.webp"
+ },
+ {
+  "id": "bounds",
+  "name": "Foulées bondissantes",
+  "cat": "horizontal",
+  "frames": 22,
+  "w": 413,
+  "h": 257,
+  "file": "bounds.webp"
+ },
+ {
+  "id": "saut_sprint",
+  "name": "Saut en longueur puis sprint",
+  "cat": "horizontal",
+  "frames": 24,
+  "w": 417,
+  "h": 227,
+  "file": "saut_sprint.webp"
+ },
+ {
+  "id": "trap_bar_jump",
+  "name": "Trap bar jump",
+  "cat": "force-vitesse",
+  "frames": 20,
+  "w": 218,
+  "h": 347,
+  "file": "trap_bar_jump.webp"
+ },
+ {
+  "id": "squat_saute_charge",
+  "name": "Squat sauté avec charge légère",
+  "cat": "force-vitesse",
+  "frames": 20,
+  "w": 118,
+  "h": 394,
+  "file": "squat_saute_charge.webp"
+ },
+ {
+  "id": "fentes_sautees",
+  "name": "Fentes sautées alternées",
+  "cat": "pliometrie",
+  "frames": 24,
+  "w": 260,
+  "h": 391,
+  "file": "fentes_sautees.webp"
+ },
+ {
+  "id": "box_jump_1j",
+  "name": "Saut sur box sur une jambe",
+  "cat": "pliometrie",
+  "frames": 22,
+  "w": 332,
+  "h": 388,
+  "file": "box_jump_1j.webp"
+ },
+ {
+  "id": "haie_laterale_1j",
+  "name": "Saut latéral sur une jambe par-dessus une haie",
+  "cat": "lateral",
+  "frames": 22,
+  "w": 290,
+  "h": 359,
+  "file": "haie_laterale_1j.webp"
+ },
+ {
+  "id": "box_jump_lateral",
+  "name": "Saut latéral sur box",
+  "cat": "lateral",
+  "frames": 22,
+  "w": 277,
+  "h": 345,
+  "file": "box_jump_lateral.webp"
+ },
+ {
+  "id": "drop_lateral_1j",
+  "name": "Drop jump latéral, réception sur une jambe",
+  "cat": "reception",
+  "frames": 20,
+  "w": 242,
+  "h": 353,
+  "file": "drop_lateral_1j.webp"
+ },
+ {
+  "id": "slide_board",
+  "name": "Slide board latéral",
+  "cat": "lateral",
+  "frames": 24,
+  "w": 385,
+  "h": 185,
+  "file": "slide_board.webp"
+ },
+ {
+  "id": "drop_landing_1j",
+  "name": "Réception sur une jambe depuis une box haute",
+  "cat": "excentrique",
+  "frames": 20,
+  "w": 289,
+  "h": 380,
+  "file": "drop_landing_1j.webp"
+ },
+ {
+  "id": "iso_ski_elastique",
+  "name": "Iso position de ski contre élastique",
+  "cat": "isometrique",
+  "frames": 12,
+  "w": 289,
+  "h": 304,
+  "file": "iso_ski_elastique.webp"
+ },
+ {
+  "id": "iso_mi_cuisse",
+  "name": "Iso mi-cuisse contre barre fixe",
+  "cat": "isometrique",
+  "frames": 12,
+  "w": 270,
+  "h": 354,
+  "file": "iso_mi_cuisse.webp"
+ },
+ {
+  "id": "pogo",
+  "name": "Pogo jumps",
+  "cat": "reactivite",
+  "frames": 20,
+  "w": 148,
+  "h": 396,
+  "file": "pogo.webp"
+ },
+ {
+  "id": "haies_1j",
+  "name": "Haies basses enchaînées sur une jambe",
+  "cat": "reactivite",
+  "frames": 22,
+  "w": 394,
+  "h": 287,
+  "file": "haies_1j.webp"
+ },
+ {
+  "id": "pallof_genoux",
+  "name": "Pallof press à genoux explosif",
+  "cat": "anti-rotation",
+  "frames": 16,
+  "w": 305,
+  "h": 231,
+  "file": "pallof_genoux.webp"
+ },
+ {
+  "id": "medball_rotation",
+  "name": "Lancer de médecine-ball en rotation",
+  "cat": "rotation",
+  "frames": 20,
+  "w": 330,
+  "h": 289,
+  "file": "medball_rotation.webp"
+ },
+ {
+  "id": "bosu_1j",
+  "name": "Équilibre sur une jambe sur demi-sphère",
+  "cat": "proprioception",
+  "frames": 16,
+  "w": 257,
+  "h": 352,
+  "file": "bosu_1j.webp"
+ },
+ {
+  "id": "sauts_etoile_1j",
+  "name": "Sauts en étoile sur une jambe",
+  "cat": "proprioception",
+  "frames": 26,
+  "w": 223,
+  "h": 256,
+  "file": "sauts_etoile_1j.webp"
+ },
+ {
+  "id": "pas_chasses",
+  "name": "Pas chassés réactifs",
+  "cat": "coordination",
+  "frames": 24,
+  "w": 353,
+  "h": 255,
+  "file": "pas_chasses.webp"
+ }
+]
