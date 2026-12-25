@@ -1,0 +1,989 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover"/>
+<title>Story Generator – Opti’ FITNESS</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#080808;min-height:100vh;font-family:'Syne',sans-serif;color:#f0f0f0}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes shimmer{0%{background-position:-200% center}100%{background-position:200% center}}
+@keyframes slideUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.shimmer{background:linear-gradient(90deg,#009691,#00d4cf,#fff,#00d4cf,#009691);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimmer 2.5s linear infinite}
+.card-anim{animation:slideUp .35s ease forwards}
+.spinner{border-radius:50%;animation:spin .7s linear infinite}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:#111}::-webkit-scrollbar-thumb{background:#222;border-radius:2px}
+header{background:#060606;border-bottom:1px solid #141414;padding:16px 20px;position:sticky;top:env(safe-area-inset-top,0px);z-index:10}
+.wrap{max-width:560px;margin:0 auto;padding:28px 18px;display:flex;flex-direction:column;gap:24px}
+.lbl{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#363636;font-weight:700;margin-bottom:10px;display:block}
+.pill{background:transparent;border:1.5px solid #222;color:#555;cursor:pointer;border-radius:100px;padding:8px 16px;font-size:12px;font-family:inherit;font-weight:600;white-space:nowrap;transition:all .2s}
+.pill:hover,.pill.on{border-color:#009691;color:#009691}
+.pill.on{background:rgba(0,150,145,0.1)}
+.sm-pill{background:transparent;border:1.5px solid #222;color:#555;cursor:pointer;border-radius:20px;padding:6px 12px;font-size:11px;font-family:inherit;font-weight:600;white-space:nowrap;transition:all .2s}
+.sm-pill:hover,.sm-pill.on{border-color:#009691;color:#009691}
+.sm-pill.on{background:rgba(0,150,145,0.08)}
+.tile{flex:1;border:1.5px solid #181818;background:#0e0e0e;border-radius:16px;cursor:pointer;padding:20px 14px;text-align:center;transition:all .2s}
+.tile:hover,.tile.on{border-color:#009691;background:rgba(0,150,145,0.06)}
+.tile-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:800;color:#555;margin-bottom:4px;transition:color .2s}
+.tile.on .tile-title{color:#009691}
+.field{background:#0e0e0e;border:1.5px solid #1e1e1e;color:#f0f0f0;border-radius:12px;padding:13px 16px;font-family:inherit;font-size:14px;width:100%;outline:none;transition:border-color .2s}
+.field:focus{border-color:#009691}
+.field::placeholder{color:#2e2e2e}
+select.field{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23444' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:40px;cursor:pointer}
+.sub-box{background:#0c0c0c;border:1px solid #1a1a1a;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.sub-label{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#2e2e2e;font-weight:700;display:block;margin-bottom:6px}
+.btn-main{background:linear-gradient(135deg,#008882,#00b0aa);border:none;color:#fff;cursor:pointer;border-radius:14px;padding:18px;font-size:15px;font-family:inherit;font-weight:700;letter-spacing:.05em;width:100%;transition:all .2s}
+.btn-main:hover:not(:disabled){transform:scale(1.02);filter:brightness(1.1)}
+.btn-main:disabled{background:#1a1a1a;color:#333;cursor:not-allowed;transform:none;filter:none}
+.dl-btn{width:100%;background:linear-gradient(135deg,#008882,#00b0aa);border:none;color:#fff;border-radius:11px;padding:15px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:9px;transition:all .2s}
+.dl-btn:hover{transform:scale(1.02)}
+.card{border:1px solid #181818;background:#0e0e0e;border-radius:18px;overflow:hidden}
+.drop-zone{border:1.5px dashed #242424;border-radius:14px;padding:22px 20px;text-align:center;background:#0e0e0e;transition:all .2s}
+.drop-zone.drag,.drop-zone.has{border-color:#009691;border-style:solid;background:rgba(0,150,145,0.04)}
+.thumb{width:42px;height:75px;border-radius:6px;overflow:hidden;border:1.5px solid rgba(0,150,145,0.6);flex-shrink:0}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.hidden{display:none}
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#060606;z-index:11}
+#paste-box:empty:before{content:attr(data-ph);color:#3a3a3a}
+.error-box{color:#f87171;font-size:13px;text-align:center;padding:8px;background:rgba(248,113,113,0.08);border-radius:8px;border:1px solid rgba(248,113,113,0.2)}
+.pill-grid{display:flex;gap:7px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<header>
+  <div style="max-width:560px;margin:0 auto;display:flex;align-items:center;gap:12px">
+    <div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#008882,#00c4be);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">&#9889;</div>
+    <div>
+      <div style="font-size:18px;font-weight:800;letter-spacing:.08em;line-height:1">STORY <span class="shimmer">GENERATOR</span></div>
+      <div style="font-size:10px;color:#333;letter-spacing:.16em;text-transform:uppercase;margin-top:2px">Opti&rsquo; FITNESS &mdash; Riders</div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div>
+    <span class="lbl">Format</span>
+    <div style="display:flex;gap:10px">
+      <div class="tile" id="tile-single" onclick="setFormat('single')">
+        <div style="font-size:22px;margin-bottom:8px">&#128161;</div>
+        <div class="tile-title" id="tt-single">STORY SIMPLE</div>
+        <div style="font-size:11px;color:#2e2e2e">1 visuel percutant</div>
+      </div>
+      <div class="tile" id="tile-bloc" onclick="setFormat('bloc')">
+        <div style="font-size:22px;margin-bottom:8px">&#127919;</div>
+        <div class="tile-title" id="tt-bloc">BLOC x3</div>
+        <div style="font-size:11px;color:#2e2e2e">Sondage - Info - CTA</div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <span class="lbl">Sujet</span>
+    <div style="display:flex;gap:8px;">
+      <select class="field" id="subject-sel" style="flex:1" onchange="onSubjectChange()"><option value="">-- Choisir un sujet --</option><option value="__custom__">Sujet libre...</option></select>
+      <button class="pill" onclick="randomSubject()" style="padding:0 14px;font-size:18px;flex-shrink:0">&#127922;</button>
+    </div>
+    <div id="study-box" class="hidden" style="margin-top:8px;font-size:12px;opacity:.85"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="study-on" checked onchange="updateBtn()"> S appuyer sur l etude PubMed</label><div id="study-info" style="margin-top:4px"></div></div>
+    <input class="field hidden" id="custom-input" placeholder="Decris ton sujet..." oninput="updateBtn()" style="margin-top:8px"/>
+  </div>
+
+  <div>
+    <span class="lbl">Sport cible</span>
+    <div class="pill-grid" id="sports-grid"></div>
+  </div>
+
+  <div>
+    <span class="lbl">Mot-cl&eacute; du CTA (DM)</span>
+    <div class="pill-grid" id="cta-grid"></div>
+  </div>
+
+  <div id="single-options" class="hidden">
+    <div class="sub-box">
+      <div>
+        <span class="sub-label">Longueur du texte</span>
+        <div class="pill-grid" id="length-grid"></div>
+      </div>
+      <div>
+        <span class="sub-label">Ton</span>
+        <div class="pill-grid" id="tones-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="bloc-options" class="hidden">
+    <div class="sub-box">
+      <div>
+        <span class="sub-label">Story 1 - Type de sondage</span>
+        <div class="pill-grid" id="poll-grid"></div>
+      </div>
+      <div>
+        <span class="sub-label">Story 2 - Structure</span>
+        <div class="pill-grid" id="structure-grid"></div>
+      </div>
+      <div>
+        <span class="sub-label">Story 2 - Registre</span>
+        <div class="pill-grid" id="registre-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <span class="lbl">Fond photo</span>
+    <div class="drop-zone" id="drop-zone" ondragover="onDragOver(event)" ondragleave="onDragLeave()" ondrop="onDrop(event)">
+      <div id="drop-empty">
+        <div style="font-size:26px;margin-bottom:8px">&#128206;</div>
+        <div style="color:#555;font-size:13px;font-weight:600;margin-bottom:10px">Glisse-depose tes photos ici</div>
+        <div style="position:relative;display:inline-block;margin-bottom:10px">
+          <div style="background:rgba(0,150,145,0.12);border:1px solid rgba(0,150,145,0.3);border-radius:22px;padding:13px 26px;font-size:14px;color:#009691;font-weight:700">Choisir une photo</div>
+          <input id="photo-input" type="file" accept="image/*" multiple onchange="onFileInput(event)" style="position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:200px"/>
+        </div>
+        <div id="paste-box" contenteditable="true" data-ph="Ou appuie longuement ici puis Coller (photo copiee)" style="margin:0 auto 10px;max-width:320px;border:1px dashed #2a2a2a;border-radius:12px;padding:12px;font-size:12px;color:#777;min-height:44px"></div>
+        <div style="color:#333;font-size:11px">Sinon un fond est genere automatiquement</div>
+      </div>
+      <div id="drop-filled" class="hidden">
+        <div style="color:#009691;font-weight:700;font-size:13px;margin-bottom:10px" id="photos-label"></div>
+        <div style="display:flex;gap:6px;justify-content:center;margin-bottom:12px" id="thumbs"></div>
+        <button onclick="clearPhotos()" class="pill" style="font-size:11px;padding:6px 14px">Retirer les photos</button>
+      </div>
+    </div>
+  </div>
+
+  <button class="btn-main" id="gen-btn" onclick="generate()" disabled>Generer les stories</button>
+  <div style="text-align:center;font-size:11px;color:#3a3a3a;margin-top:-14px">&Agrave; la premi&egrave;re g&eacute;n&eacute;ration, Claude te demande l&rsquo;autorisation.</div>
+  <div class="error-box hidden" id="error-msg"></div>
+
+  <div class="hidden" id="results-wrap">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <span style="font-size:10px;color:#009691;font-weight:700;letter-spacing:.16em;text-transform:uppercase" id="results-label"></span>
+      <button class="pill" onclick="generate()" style="font-size:11px">Regenerer</button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:18px" id="results-list"></div>
+  </div>
+
+</div>
+
+<script>
+const LOGO_B64 = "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";
+
+const SPORTS = ["Ski/Snow","Snowboard","Ski","Surf","Skate","VTT BMX","Roller","Trottinette freestyle","Wakeboard","Tous sports"];
+const LENGTHS = [{id:"10",label:"10 mots"},{id:"20",label:"20 mots"},{id:"30",label:"30 mots"},{id:"40",label:"40 mots"}];
+const TONES = [{id:"provoc",label:"Provoc"},{id:"science",label:"Scientifique"},{id:"motiv",label:"Motivant"},{id:"pratique",label:"Pratique"}];
+const STRUCTS = [{id:"1bloc",label:"1 bloc"},{id:"2pts",label:"2 points"},{id:"3pts",label:"3 points"}];
+const REGISTRES = [{id:"science",label:"Scientifique"},{id:"provoc",label:"Provoc"},{id:"motiv",label:"Motivant"},{id:"pratique",label:"Pratique"}];
+const CTAS = [{id:"athlete",label:"ATHLETE"},{id:"start",label:"START"}];
+const POLLS = [{id:"auto",label:"Au hasard"},{id:"question",label:"Question"},{id:"dilemme",label:"Dilemme"},{id:"options",label:"3 options"}];
+var TOPICS=[{"c": "Mon coaching et mes offres", "i": [{"t": "Presenter mon coaching en ligne", "f": "", "b": "Contexte : Etienne est coach de preparation physique en ligne pour riders (ski, snowboard, surf, skate, VTT, BMX, roller, trottinette, wakeboard), Master en entrainement et optimisation de la performance, methode inspiree du rugby, marque Opti FITNESS. N invente AUCUN prix, resultat chiffre, temoignage ni promesse garantie. Reste sur ce contexte. Presente le coaching en ligne de preparation physique pour riders : un suivi personnalise adapte au sport et au calendrier du rider. Termine par une invitation naturelle a envoyer ATHLETE en DM.", "p": null, "d": null}, {"t": "Programme Road to X-Games 90 jours", "f": "", "b": "Contexte : Etienne est coach de preparation physique en ligne pour riders (ski, snowboard, surf, skate, VTT, BMX, roller, trottinette, wakeboard), Master en entrainement et optimisation de la performance, methode inspiree du rugby, marque Opti FITNESS. N invente AUCUN prix, resultat chiffre, temoignage ni promesse garantie. Reste sur ce contexte. Presente le programme Road to X-Games 90 jours : un parcours de 90 jours de preparation physique pour riders qui visent un niveau superieur. Termine par une invitation naturelle a envoyer ATHLETE en DM.", "p": null, "d": null}, {"t": "Reserver un appel decouverte", "f": "", "b": "Contexte : Etienne est coach de preparation physique en ligne pour riders (ski, snowboard, surf, skate, VTT, BMX, roller, trottinette, wakeboard), Master en entrainement et optimisation de la performance, methode inspiree du rugby, marque Opti FITNESS. N invente AUCUN prix, resultat chiffre, temoignage ni promesse garantie. Reste sur ce contexte. Invite a reserver un appel pour faire le point sur les objectifs du rider (lien dans la bio, page etienneoptifitness.fr/appel). Termine par une invitation naturelle a envoyer ATHLETE en DM.", "p": null, "d": null}, {"t": "Pourquoi une prepa specifique riders", "f": "", "b": "Contexte : Etienne est coach de preparation physique en ligne pour riders (ski, snowboard, surf, skate, VTT, BMX, roller, trottinette, wakeboard), Master en entrainement et optimisation de la performance, methode inspiree du rugby, marque Opti FITNESS. N invente AUCUN prix, resultat chiffre, temoignage ni promesse garantie. Reste sur ce contexte. Explique pourquoi un rider a besoin d une preparation physique specifique a sa discipline plutot qu un programme de salle generique. Termine par une invitation naturelle a envoyer ATHLETE en DM.", "p": null, "d": null}, {"t": "Ma methode inspiree du rugby", "f": "", "b": "Contexte : Etienne est coach de preparation physique en ligne pour riders (ski, snowboard, surf, skate, VTT, BMX, roller, trottinette, wakeboard), Master en entrainement et optimisation de la performance, methode inspiree du rugby, marque Opti FITNESS. N invente AUCUN prix, resultat chiffre, temoignage ni promesse garantie. Reste sur ce contexte. Explique que la methode s inspire de la preparation physique du rugby (force, puissance, resistance aux chocs) adaptee aux sports de glisse. Termine par une invitation naturelle a envoyer ATHLETE en DM.", "p": null, "d": null}, {"t": "Comment se deroule un suivi", "f": "", "b": "Contexte : Etienne est coach de preparation physique en ligne pour riders (ski, snowboard, surf, skate, VTT, BMX, roller, trottinette, wakeboard), Master en entrainement et optimisation de la performance, methode inspiree du rugby, marque Opti FITNESS. N invente AUCUN prix, resultat chiffre, temoignage ni promesse garantie. Reste sur ce contexte. Decris simplement les etapes d un suivi : echange sur les objectifs, evaluation, programme adapte, ajustements au fil du temps. Termine par une invitation naturelle a envoyer ATHLETE en DM.", "p": null, "d": null}, {"t": "Pour qui est le coaching", "f": "", "b": "Contexte : Etienne est coach de preparation physique en ligne pour riders (ski, snowboard, surf, skate, VTT, BMX, roller, trottinette, wakeboard), Master en entrainement et optimisation de la performance, methode inspiree du rugby, marque Opti FITNESS. N invente AUCUN prix, resultat chiffre, temoignage ni promesse garantie. Reste sur ce contexte. Explique pour quels riders le coaching est fait : debutants motives, riders confirmes, competiteurs, moniteurs, toutes disciplines. Termine par une invitation naturelle a envoyer ATHLETE en DM.", "p": null, "d": null}, {"t": "Lever l objection : pas le temps", "f": "", "b": "Contexte : Etienne est coach de preparation physique en ligne pour riders (ski, snowboard, surf, skate, VTT, BMX, roller, trottinette, wakeboard), Master en entrainement et optimisation de la performance, methode inspiree du rugby, marque Opti FITNESS. N invente AUCUN prix, resultat chiffre, temoignage ni promesse garantie. Reste sur ce contexte. Reponds a l objection j ai pas le temps : des seances courtes et ciblees, adaptees au planning du rider. Termine par une invitation naturelle a envoyer ATHLETE en DM.", "p": null, "d": null}, {"t": "Lever l objection : je m entraine deja", "f": "", "b": "Contexte : Etienne est coach de preparation physique en ligne pour riders (ski, snowboard, surf, skate, VTT, BMX, roller, trottinette, wakeboard), Master en entrainement et optimisation de la performance, methode inspiree du rugby, marque Opti FITNESS. N invente AUCUN prix, resultat chiffre, temoignage ni promesse garantie. Reste sur ce contexte. Reponds a l objection je m entraine deja : s entrainer n est pas pareil qu un programme structure, progressif et specifique au sport. Termine par une invitation naturelle a envoyer ATHLETE en DM.", "p": null, "d": null}, {"t": "Ebook Repousse tes Limites", "f": "", "b": "Contexte : Etienne est coach de preparation physique en ligne pour riders (ski, snowboard, surf, skate, VTT, BMX, roller, trottinette, wakeboard), Master en entrainement et optimisation de la performance, methode inspiree du rugby, marque Opti FITNESS. N invente AUCUN prix, resultat chiffre, temoignage ni promesse garantie. Reste sur ce contexte. Presente l ebook Repousse tes Limites, ressource de preparation physique pour riders, a decouvrir pour passer a l action. Termine par une invitation naturelle a envoyer ATHLETE en DM.", "p": null, "d": null}, {"t": "Prepa pre-saison ski et snowboard", "f": "", "b": "Contexte : Etienne est coach de preparation physique en ligne pour riders (ski, snowboard, surf, skate, VTT, BMX, roller, trottinette, wakeboard), Master en entrainement et optimisation de la performance, methode inspiree du rugby, marque Opti FITNESS. N invente AUCUN prix, resultat chiffre, temoignage ni promesse garantie. Reste sur ce contexte. Presente l offre de preparation avant la saison de ski et snowboard : arriver pret physiquement aux premiers jours de neige. Termine par une invitation naturelle a envoyer ATHLETE en DM.", "p": null, "d": null}, {"t": "Passer a la vitesse superieure", "f": "", "b": "Contexte : Etienne est coach de preparation physique en ligne pour riders (ski, snowboard, surf, skate, VTT, BMX, roller, trottinette, wakeboard), Master en entrainement et optimisation de la performance, methode inspiree du rugby, marque Opti FITNESS. N invente AUCUN prix, resultat chiffre, temoignage ni promesse garantie. Reste sur ce contexte. Invite le rider a passer a la vitesse superieure avec un accompagnement personnalise. Termine par une invitation naturelle a envoyer ATHLETE en DM.", "p": null, "d": null}]}, {"c": "Prevention blessures", "i": [{"t": "Programmes neuromusculaires : la dose compte", "f": "Revue/meta-analyse 2026 (sports collectifs feminins) : l efficacite des programmes de prevention depend de la dose d entrainement et de l adherence, pas seulement du contenu.", "p": "42812234", "d": "10.3389/fpubh.2026.1950998"}, {"t": "Reception de saut et stabilite du genou", "f": "Revues : une reception raide, un core peu stable et un valgus dynamique du genou sont associes aux ruptures du LCA ; le reentrainement du mouvement reduit les forces de reception.", "p": "33917488", "d": "10.3390/ijerph18073826"}, {"t": "Reentrainer le mouvement pour proteger le LCA", "f": "Revue 2026 : le reentrainement du mouvement et le travail pliometrique/neuromusculaire modifient la biomecanique de reception chez les athletes.", "p": "42496398", "d": "10.3390/jfmk11030259"}, {"t": "LCA : le risque selon le sexe et le sport", "f": "Meta-analyse : l incidence des ruptures du LCA varie selon le sexe, le sport et le niveau de competition.", "p": "41816313", "d": "10.4085/1062-6050-0559.24"}, {"t": "Blessures typiques en snowboard", "f": "Les blessures de snowboard suivent des schemas typiques (poignet, cheville, genou) qui orientent la prevention.", "p": "30431362", "d": "10.1080/15438627.2018.1438277"}, {"t": "Muscles intrinseques du pied", "f": "Revue 2026 : renforcer les muscles intrinseques du pied est etudie en reeducation de la cheville et du genou.", "p": "42931592", "d": "10.3390/sports14100455"}, {"t": "Pourquoi les genoux lachent en reception", "f": "", "p": null, "d": null}, {"t": "Les chevilles fragiles du rider", "f": "", "p": null, "d": null}, {"t": "Le poignet en snowboard : se proteger", "f": "", "p": null, "d": null}, {"t": "L epaule du rider : stabilite et chutes", "f": "", "p": null, "d": null}, {"t": "Le dos du rider : douleurs lombaires", "f": "", "p": null, "d": null}, {"t": "Echauffement : le vrai anti-blessure", "f": "", "p": null, "d": null}, {"t": "Apprendre a chuter sans se blesser", "f": "", "p": null, "d": null}, {"t": "Fatigue et blessures en fin de journee", "f": "", "p": null, "d": null}, {"t": "Reprise apres blessure : les erreurs", "f": "", "p": null, "d": null}, {"t": "Ischio-jambiers : le muscle oublie", "f": "", "p": null, "d": null}, {"t": "Commotion : ne jamais minimiser", "f": "", "p": null, "d": null}, {"t": "Douleur ou fatigue : savoir faire la difference", "f": "", "p": null, "d": null}]}, {"c": "Force et puissance", "i": [{"t": "Isometrique ou lourd pour la vitesse du mouvement", "f": "Etude 2026 : on compare force isometrique et force lourde pour expliquer les mouvements a haute vitesse, la specificite compte.", "p": "42562362", "d": "10.1123/ijspp.2025-0623"}, {"t": "Quel entrainement pour mieux sauter", "f": "Meta-analyse en reseau 2026 : les modalites (pliometrie, force lourde, halteros...) n ont pas toutes le meme effet sur la detente verticale.", "p": "42713310", "d": "10.52082/jssm.2026.701"}, {"t": "Halterophilie et performance athletique", "f": "Etude 2026 : effets de l halterophilie olympique sur la performance et le profil des athletes.", "p": "42892897", "d": "10.1155/abb/6006181"}, {"t": "Force excentrique et controle", "f": "Meta-analyse 2026 : l entrainement excentrique en surcharge ameliore force, equilibre et explosivite (etude chez des adultes ages, a nuancer).", "p": "42660338", "d": "10.1016/j.exger.2026.113305"}, {"t": "Squat : pourquoi les riders en ont besoin", "f": "", "p": null, "d": null}, {"t": "Le soulev\u00e9 de terre pour le rider", "f": "", "p": null, "d": null}, {"t": "Force unilaterale : le point faible cache", "f": "", "p": null, "d": null}, {"t": "Pliometrie : combien de sauts par seance", "f": "", "p": null, "d": null}, {"t": "Le tempo en musculation", "f": "", "p": null, "d": null}, {"t": "Force max ou explosivite : que choisir", "f": "", "p": null, "d": null}, {"t": "Les fentes : bien les faire", "f": "", "p": null, "d": null}, {"t": "Gainer ne suffit pas : le core en rotation", "f": "", "p": null, "d": null}, {"t": "Pourquoi tes jambes brulent en descente", "f": "", "p": null, "d": null}, {"t": "Travailler les fessiers pour mieux riders", "f": "", "p": null, "d": null}, {"t": "Le travail de la prise de carres", "f": "", "p": null, "d": null}, {"t": "Progression : ajouter de la charge intelligemment", "f": "", "p": null, "d": null}]}, {"c": "Recuperation et charge", "i": [{"t": "Regularite du sommeil", "f": "Etude 2026 : la regularite des horaires de sommeil est liee aux autres variables de sommeil, pas seulement la duree.", "p": "42563357", "d": "10.1080/15402002.2026.2715423"}, {"t": "Gerer la charge d entrainement", "f": "Meta-analyse 2026 sur le ratio charge aigue/chronique : utile en gestion de charge, avec des limites a connaitre.", "p": "42662491", "d": "10.3389/fpubh.2026.1896651"}, {"t": "Sommeil : la meilleure recup gratuite", "f": "", "p": null, "d": null}, {"t": "Hydratation en montagne", "f": "", "p": null, "d": null}, {"t": "Recuperation entre deux jours de ski", "f": "", "p": null, "d": null}, {"t": "Courbatures : bon ou mauvais signe", "f": "", "p": null, "d": null}, {"t": "Etirements : avant ou apres", "f": "", "p": null, "d": null}, {"t": "Bains froids : utile ou pas", "f": "", "p": null, "d": null}, {"t": "Surcharge : les signes qui trompent", "f": "", "p": null, "d": null}, {"t": "Deload : quand lever le pied", "f": "", "p": null, "d": null}, {"t": "Fatigue de saison : tenir 3 mois", "f": "", "p": null, "d": null}, {"t": "Marche et recup active", "f": "", "p": null, "d": null}, {"t": "Mobilite du soir en 5 minutes", "f": "", "p": null, "d": null}, {"t": "Ecouter son corps : mode d emploi", "f": "", "p": null, "d": null}]}, {"c": "Mental et performance", "i": [{"t": "Imagerie mentale avant le trick", "f": "Revue systematique : imagerie motrice et observation d action peuvent soutenir la performance sportive.", "p": "40659534", "d": "10.1177/00315125251359760"}, {"t": "Musique et cafeine avant l effort", "f": "Revue 2026 : effets combines de la musique et de la cafeine sur l effort.", "p": "42943012", "d": "10.3390/nu18203441"}, {"t": "Peur avant un gros trick", "f": "", "p": null, "d": null}, {"t": "Confiance : se construire par la repetition", "f": "", "p": null, "d": null}, {"t": "Visualiser son run", "f": "", "p": null, "d": null}, {"t": "Gestion du stress en competition", "f": "", "p": null, "d": null}, {"t": "Routine pre-session", "f": "", "p": null, "d": null}, {"t": "Se concentrer apres une chute", "f": "", "p": null, "d": null}, {"t": "Progresser sans se comparer", "f": "", "p": null, "d": null}, {"t": "Fixer des objectifs realistes", "f": "", "p": null, "d": null}, {"t": "Motivation : discipline plutot qu envie", "f": "", "p": null, "d": null}, {"t": "Respiration pour calmer la tension", "f": "", "p": null, "d": null}, {"t": "Le flow : comment le provoquer", "f": "", "p": null, "d": null}]}, {"c": "Ski et snowboard", "i": [{"t": "Biomecanique du ski selon le sexe", "f": "Etude 2026 : profils biomecaniques differents entre hommes et femmes en ski alpin (cinematique, activation musculaire, pressions plantaires).", "p": "42697010", "d": "10.1016/j.jbiomech.2026.113543"}, {"t": "Prevenir les blessures de snowboard", "f": "Etude : schemas de blessures typiques et strategies de prevention en snowboard.", "p": "24327230", "d": "10.1007/s00113-013-2467-1"}, {"t": "Cuisses en feu : l endurance de force", "f": "", "p": null, "d": null}, {"t": "Prepa de la saison de ski en 6 semaines", "f": "", "p": null, "d": null}, {"t": "Le travail du genou avant la neige", "f": "", "p": null, "d": null}, {"t": "Equilibre et proprioception sur la neige", "f": "", "p": null, "d": null}, {"t": "Ski ou snow : les muscles les plus sollicites", "f": "", "p": null, "d": null}, {"t": "Poudreuse : ce qu elle demande au corps", "f": "", "p": null, "d": null}, {"t": "Bosses : les jambes avant tout", "f": "", "p": null, "d": null}, {"t": "Le froid et la performance", "f": "", "p": null, "d": null}, {"t": "Altitude : s adapter les premiers jours", "f": "", "p": null, "d": null}, {"t": "Les premiers jours de neige : ne pas en faire trop", "f": "", "p": null, "d": null}, {"t": "Debutant : se preparer avant les vacances", "f": "", "p": null, "d": null}, {"t": "Moniteur ou rider : la prepa quotidienne", "f": "", "p": null, "d": null}]}, {"c": "Nutrition", "i": [{"t": "Proteines : combien et quand", "f": "", "p": null, "d": null}, {"t": "Manger avant une session", "f": "", "p": null, "d": null}, {"t": "Glucides : le carburant du rider", "f": "", "p": null, "d": null}, {"t": "Collation de montagne", "f": "", "p": null, "d": null}, {"t": "Cafeine : bonne ou mauvaise idee", "f": "", "p": null, "d": null}, {"t": "Creatine : mythe ou realite", "f": "", "p": null, "d": null}, {"t": "Hydratation et crampes", "f": "", "p": null, "d": null}, {"t": "Manger apres l effort", "f": "", "p": null, "d": null}, {"t": "Petit-dejeuner de rider", "f": "", "p": null, "d": null}, {"t": "Complements : ce qui sert vraiment", "f": "", "p": null, "d": null}]}, {"c": "Autres sports", "i": [{"t": "Surf : l epaule et la mobilite", "f": "", "p": null, "d": null}, {"t": "Skate : prepa des chevilles et du genou", "f": "", "p": null, "d": null}, {"t": "VTT : le haut du corps ne dort pas", "f": "", "p": null, "d": null}, {"t": "BMX : puissance de depart", "f": "", "p": null, "d": null}, {"t": "Wakeboard : le grip et l avant-bras", "f": "", "p": null, "d": null}, {"t": "Roller : equilibre et fessiers", "f": "", "p": null, "d": null}, {"t": "Trottinette freestyle : poignets et dos", "f": "", "p": null, "d": null}, {"t": "Surf : respiration et apnee", "f": "", "p": null, "d": null}, {"t": "Sports de glisse : le core avant tout", "f": "", "p": null, "d": null}, {"t": "Riders debutants : par quoi commencer", "f": "", "p": null, "d": null}]}, {"c": "Idees libres (sans etude)", "i": [{"t": "Mythe vs realite", "f": "", "p": null, "d": null}, {"t": "Le test du jour", "f": "", "p": null, "d": null}, {"t": "Erreur courante a l entrainement", "f": "", "p": null, "d": null}, {"t": "Routine d echauffement pre-session", "f": "", "p": null, "d": null}, {"t": "Mobilite de hanche", "f": "", "p": null, "d": null}, {"t": "Gainage utile pour le rider", "f": "", "p": null, "d": null}, {"t": "Nutrition autour de la session", "f": "", "p": null, "d": null}, {"t": "Prepa pre-saison", "f": "", "p": null, "d": null}, {"t": "Les 3 erreurs du rider en salle", "f": "", "p": null, "d": null}, {"t": "Prepa physique en 20 minutes", "f": "", "p": null, "d": null}, {"t": "Un exercice, un benefice", "f": "", "p": null, "d": null}, {"t": "Ce que je fais avec mes athletes", "f": "", "p": null, "d": null}, {"t": "Rider ou athlete : la difference", "f": "", "p": null, "d": null}, {"t": "Questions que tu me poses souvent", "f": "", "p": null, "d": null}, {"t": "Avant apres : une progression d athlete", "f": "", "p": null, "d": null}, {"t": "Un conseil que j aurais voulu connaitre plus tot", "f": "", "p": null, "d": null}, {"t": "Pas de materiel : la seance maison", "f": "", "p": null, "d": null}, {"t": "Le pourquoi de la prepa physique", "f": "", "p": null, "d": null}]}];
+var curStudy=null;
+function initTopics(){var sel=document.getElementById("subject-sel");var h='<option value="">-- Choisir un sujet --</option>';
+for(var i=0;i<TOPICS.length;i++){h+='<optgroup label="'+TOPICS[i].c+'">';for(var j=0;j<TOPICS[i].i.length;j++){h+='<option value="t'+i+'_'+j+'">'+TOPICS[i].i[j].t+'</option>';}h+='</optgroup>';}
+h+='<option value="__custom__">Sujet libre...</option>';sel.innerHTML=h;}
+function topicOf(v){var m=String(v).match(/^t(\d+)_(\d+)$/);return m?TOPICS[+m[1]].i[+m[2]]:null;}
+function getStudy(){var t=topicOf(document.getElementById("subject-sel").value);var on=document.getElementById("study-on");return(t&&t.f&&on&&on.checked)?t:null;}
+function refreshStudy(){var t=topicOf(document.getElementById("subject-sel").value);var box=document.getElementById("study-box");
+if(t&&t.f){box.classList.remove("hidden");document.getElementById("study-info").textContent="PubMed PMID "+t.p+" - "+t.f;}else{box.classList.add("hidden");}}
+var state = {
+  format:null, sport:"Snowboard",
+  length:"20", tone:"provoc",
+  structure:"1bloc", registre:"science", cta:"athlete", poll:"auto",
+  photos:[], loading:false
+};
+
+function mkPills(cid, items, key, small) {
+  var g = document.getElementById(cid);
+  items.forEach(function(item) {
+    var b = document.createElement("button");
+    b.className = (small?"sm-pill":"pill") + (item.id===state[key]?" on":"");
+    b.textContent = item.label;
+    b.id = cid+"-"+item.id;
+    b.onclick = function() {
+      state[key] = item.id;
+      items.forEach(function(x) {
+        var el = document.getElementById(cid+"-"+x.id);
+        if(el) el.classList.toggle("on", x.id===item.id);
+      });
+    };
+    g.appendChild(b);
+  });
+}
+
+function init() {
+  var sg = document.getElementById("sports-grid");
+  SPORTS.forEach(function(s) {
+    var b = document.createElement("button");
+    b.className = "sm-pill"+(s===state.sport?" on":"");
+    b.textContent = s; b.id = "sport-"+s;
+    b.onclick = function() {
+      state.sport = s;
+      SPORTS.forEach(function(x) {
+        var el = document.getElementById("sport-"+x);
+        if(el) el.classList.toggle("on", x===s);
+      });
+    };
+    sg.appendChild(b);
+  });
+  mkPills("length-grid", LENGTHS, "length", true);
+  mkPills("tones-grid", TONES, "tone", true);
+  mkPills("structure-grid", STRUCTS, "structure", true);
+  mkPills("registre-grid", REGISTRES, "registre", true);
+  mkPills("cta-grid", CTAS, "cta", true);
+  mkPills("poll-grid", POLLS, "poll", true);
+}
+
+function setFormat(f) {
+  state.format = f;
+  ["single","bloc"].forEach(function(id) {
+    document.getElementById("tile-"+id).classList.toggle("on", id===f);
+  });
+  document.getElementById("single-options").classList.toggle("hidden", f!=="single");
+  document.getElementById("bloc-options").classList.toggle("hidden", f!=="bloc");
+  updateBtn();
+}
+
+function getSubject() {
+  var v = document.getElementById("subject-sel").value;
+  var t = topicOf(v);
+  if(t){return t.t;}
+  return v==="__custom__" ? document.getElementById("custom-input").value.trim() : "";
+}
+function onSubjectChange() {
+  var v = document.getElementById("subject-sel").value;
+  document.getElementById("custom-input").classList.toggle("hidden", v!=="__custom__");
+  refreshStudy();
+  updateBtn();
+}
+function randomSubject() {
+  var all=[];for(var i=0;i<TOPICS.length;i++){for(var j=0;j<TOPICS[i].i.length;j++){all.push("t"+i+"_"+j);}}
+  document.getElementById("subject-sel").value = all[Math.floor(Math.random()*all.length)];
+  document.getElementById("custom-input").classList.add("hidden");
+  refreshStudy();
+  updateBtn();
+}
+function updateBtn() {
+  document.getElementById("gen-btn").disabled = !getSubject() || !state.format || state.loading;
+}
+
+function isImg(f){return (f.type&&f.type.indexOf("image/")===0)||!f.type||/\.(jpe?g|png|webp|gif|bmp|heic|heif|avif)$/i.test(f.name||"");}
+function showErr(m){var em=document.getElementById("error-msg");em.textContent=m;em.classList.remove("hidden");}
+function shrink(u){
+  return new Promise(function(res){
+    var im=new Image();
+    im.onload=function(){
+      var k=Math.min(1,1920/Math.max(im.width,im.height)),cv=document.createElement("canvas");
+      cv.width=Math.max(1,Math.round(im.width*k));cv.height=Math.max(1,Math.round(im.height*k));
+      cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);
+      res(cv.toDataURL("image/jpeg",0.9));
+    };
+    im.onerror=function(){res(null);};
+    im.src=u;
+  });
+}
+function readFiles(files) {
+  var imgs=Array.from(files).filter(isImg);
+  if(!imgs.length){showErr("Aucune photo reconnue. Choisis une image JPG ou PNG.");return;}
+  Promise.all(imgs.map(function(f){
+    return new Promise(function(res){
+      var r=new FileReader();
+      r.onload=function(e){res(e.target.result);};
+      r.onerror=function(){res(null);};
+      r.readAsDataURL(f);
+    }).then(function(u){return u?shrink(u):null;});
+  })).then(function(results){
+    var ok=results.filter(Boolean);
+    if(!ok.length){showErr("Photo illisible (format HEIC ?). Prends une photo JPG/PNG ou une capture d ecran.");return;}
+    document.getElementById("error-msg").classList.add("hidden");
+    state.photos=ok;showPhotos();
+  });
+}
+function onFileInput(e){readFiles(e.target.files);}
+function onDragOver(e){e.preventDefault();document.getElementById("drop-zone").classList.add("drag");}
+function onDragLeave(){document.getElementById("drop-zone").classList.remove("drag");}
+function onDrop(e){e.preventDefault();document.getElementById("drop-zone").classList.remove("drag");readFiles(e.dataTransfer.files);}
+function showPhotos() {
+  document.getElementById("drop-zone").classList.add("has");
+  document.getElementById("drop-empty").classList.add("hidden");
+  document.getElementById("drop-filled").classList.remove("hidden");
+  document.getElementById("photos-label").textContent = state.photos.length+" photo"+(state.photos.length>1?"s":"")+" chargee"+(state.photos.length>1?"s":"");
+  var tc = document.getElementById("thumbs"); tc.innerHTML="";
+  state.photos.slice(0,5).forEach(function(u){
+    var d=document.createElement("div");d.className="thumb";
+    var img=document.createElement("img");img.src=u;img.alt="";
+    d.appendChild(img);tc.appendChild(d);
+  });
+}
+function clearPhotos(){
+  state.photos=[];
+  var pin=document.getElementById("photo-input");if(pin){pin.value="";}
+  document.getElementById("drop-zone").classList.remove("has");
+  document.getElementById("drop-empty").classList.remove("hidden");
+  document.getElementById("drop-filled").classList.add("hidden");
+}
+function pasteFiles(e){
+  var cd=e.clipboardData;if(!cd)return[];
+  var out=[];
+  Array.from(cd.items||[]).forEach(function(i){if(i.kind==="file"&&(!i.type||i.type.indexOf("image")===0)){var f=i.getAsFile();if(f)out.push(f);}});
+  if(!out.length){Array.from(cd.files||[]).forEach(function(f){out.push(f);});}
+  return out;
+}
+function takeBoxImages(){
+  var box=document.getElementById("paste-box");if(!box)return;
+  var imgs=Array.from(box.querySelectorAll("img"));
+  if(!imgs.length)return;
+  var srcs=imgs.map(function(i){return i.src;}).filter(Boolean);
+  box.innerHTML="";
+  Promise.all(srcs.map(function(u){
+    if(u.indexOf("data:")===0){return shrink(u);}
+    return fetch(u).then(function(r){return r.blob();}).then(function(b){return new Promise(function(res){var fr=new FileReader();fr.onload=function(){res(fr.result);};fr.onerror=function(){res(null);};fr.readAsDataURL(b);});}).then(function(d){return d?shrink(d):null;}).catch(function(){return null;});
+  })).then(function(r){
+    var ok=r.filter(Boolean);
+    if(!ok.length){showErr("Impossible de lire l image collee. Utilise Choisir une photo (galerie).");return;}
+    document.getElementById("error-msg").classList.add("hidden");
+    state.photos=ok;showPhotos();
+  });
+}
+document.addEventListener("paste",function(e){
+  var files=pasteFiles(e);
+  if(files.length){e.preventDefault();readFiles(files);return;}
+  setTimeout(takeBoxImages,120);
+});
+(function(){var b=document.getElementById("paste-box");if(b){b.addEventListener("input",function(){setTimeout(takeBoxImages,120);});}})();
+
+function studyLine(){var bt=topicOf(document.getElementById("subject-sel").value);if(bt&&bt.b){return "\n"+bt.b.replace(/ATHLETE/g,state.cta==="start"?"START":"ATHLETE")+"\n";}var t=getStudy();return t?("\nBase scientifique (PubMed) : "+t.f+" Utilise seulement l info qu elle apporte, sans jamais citer l etude (ni auteur, ni annee, ni revue, ni PubMed, ni une etude montre). N invente AUCUN chiffre, reste qualitatif si pas de chiffre fourni.\n"):"";}
+function buildPrompt(subject) {
+  var toneMap = {provoc:"provocateur et direct, affirmations choc",science:"scientifique avec chiffres et mecanismes physiologiques precis",motiv:"motivant et energisant, pousse a l action",pratique:"pratique et concret, conseils du terrain"};
+  var head = "Tu es Etienne, coach prepa physique riders ("+state.sport+"), marque Opti FITNESS.\n";
+  if(state.format==="single") {
+    var lenMap = {"10":"une seule phrase de 8 a 12 mots maximum","20":"un texte de 15 a 25 mots","30":"un texte de 25 a 35 mots","40":"un texte de 35 a 45 mots"};
+    return head+"Ton : "+toneMap[state.tone]+".\nSujet : "+subject+"."+studyLine()+"\nEcris "+lenMap[state.length]+".\nPas d emoji. Style naturel et expert.\nUNIQUEMENT le texte final, rien d autre.";
+  }
+  var structMap = {
+    "1bloc":"un seul bloc de texte dense et developpe (40-55 mots)",
+    "2pts":"exactement 2 points, chacun sur sa ligne. Format : 1/ TITRE EN MAJUSCULES - explication 15-20 mots\n2/ TITRE EN MAJUSCULES - explication 15-20 mots",
+    "3pts":"exactement 3 points, chacun sur sa ligne. Format : 1/ TITRE EN MAJUSCULES - explication 10-15 mots\n2/ TITRE EN MAJUSCULES - explication 10-15 mots\n3/ TITRE EN MAJUSCULES - explication 10-15 mots"
+  };
+  var pollMap = {
+    question:"une vraie question dont la bonne reponse surprend (vrai ou faux, oui ou non, plus ou moins), avec 2 options",
+    dilemme:"un dilemme entre 2 choix credibles qu un rider se pose vraiment, avec 2 options",
+    options:"une question avec 3 options plausibles dont une seule est la meilleure"
+  };
+  var pk = (state.poll&&state.poll!=="auto")?state.poll:["question","dilemme","options"][Math.floor(Math.random()*3)];
+  return head+"Bloc 3 stories Instagram sur : "+subject+"."+studyLine()+
+    "\nLES 3 STORIES RACONTENT UNE SEULE HISTOIRE : la story 1 pose une question, la story 2 y repond, la story 3 en decoule. L accroche imposee ne doit jamais casser ce lien : la story 1 reste une vraie question a options.\n"+
+    "Story 1 (sondage) : "+pollMap[pk]+". La question porte sur un choix concret lie au sujet (un exercice, une habitude, une idee recue, un moment de la saison), jamais sur une opinion vague du type ca t interesse. Options courtes (1 a 3 mots), toutes credibles, ecrites entre parentheses a la fin et separees par / . Exemple : Squat lourd ou squat saute avant la saison ? (Lourd / Saute)\n"+
+    "Story 2 (reponse au sondage) : ligne 1 = la reponse en 4 a 10 mots, qui reprend les mots exacts de l option gagnante (si dilemme : tranche, ou dis clairement dans quel ordre faire les deux). Puis \\n, puis l explication qui justifie CETTE reponse et rien d autre. Registre : "+toneMap[state.registre]+". Structure de l explication : "+structMap[state.structure]+".\n"+
+    "Story 3 (CTA) : decoule de la reponse (ex : appliquer ca dans ta prepa), max 12 mots.\n"+
+    "Avant d ecrire, verifie : quelqu un qui a vote en story 1 trouve sa reponse des la premiere ligne de la story 2.\n"+
+    "Reponds UNIQUEMENT avec ce JSON sans markdown : {\"s1\":\"question 8-14 mots + options entre parentheses, sans emoji\",\"s2\":\"ligne reponse\\nexplication selon la structure, retours a la ligne ecrits \\n\",\"s3\":\"phrase max 12 mots qui donne envie de passer a la vitesse superieure, sans emoji, sans ecrire DM\"}";
+}
+
+function parseStories(raw) {
+  var cleaned = String(raw).split("\x60\x60\x60json").join("").split("\x60\x60\x60").join("").trim();
+  var a = cleaned.indexOf("{"), b = cleaned.lastIndexOf("}");
+  if(a > -1 && b > a) { cleaned = cleaned.slice(a, b + 1); }
+  try { return JSON.parse(cleaned); } catch(e) {}
+  var m = cleaned.match(/"s1"\s*:\s*"([\s\S]*?)"\s*,\s*"s2"\s*:\s*"([\s\S]*?)"\s*,\s*"s3"\s*:\s*"([\s\S]*?)"\s*\}?\s*$/);
+  if(m) { return {s1:m[1], s2:m[2].replace(/\\n/g, "\n"), s3:m[3]}; }
+  throw new Error("Reponse illisible, reessaie.");
+}
+
+var sampleFn=null,dlCap=null;
+(function(){
+  if(window.claude&&typeof window.claude.use==="function"){
+    window.claude.use("sample").then(function(s){sampleFn=s;}).catch(function(){});
+    window.claude.use("downloads").then(function(d){dlCap=d;}).catch(function(){});
+  }
+})();
+
+function sampleMsg(e){
+  var code=e&&e.code;
+  if(code==="not_granted"){return "Autorisation refusee. Recharge la page et accepte que Claude genere les textes.";}
+  if(code==="rate_limited"){return "Limite d usage de Claude atteinte. Reessaie un peu plus tard.";}
+  if(code==="session_expired"){return "Session expiree. Reconnecte-toi a Claude puis recharge la page.";}
+  if(code==="empty_completion"||code==="refused"){return "Claude n a pas pu ecrire ce texte. Reessaie ou change le sujet.";}
+  if(code==="sampling_disabled"||code==="not_declared"||code==="capability_disabled"){return "Claude n est pas disponible pour cette page.";}
+  return "Erreur Claude ("+(code||"inconnue")+"). Reessaie.";
+}
+
+async function callClaude(prompt) {
+  if(!window.claude||typeof window.claude.use!=="function"){throw new Error("Ouvre cette page depuis son lien Claude pour generer les textes.");}
+  var s=sampleFn||await window.claude.use("sample");
+  if(!s){throw new Error("Generation indisponible ici : Claude n est pas accessible pour cette page.");}
+  try{
+    var r=await s(prompt,{cache:false});
+    return String((r&&r.text)||"").trim();
+  }catch(e){
+    throw new Error(sampleMsg(e));
+  }
+}
+
+async function generate() {
+  var subject = getSubject();
+  if(!subject||!state.format||state.loading) return;
+  state.loading=true; updateBtn();
+  document.getElementById("error-msg").classList.add("hidden");
+  document.getElementById("results-wrap").classList.add("hidden");
+  document.getElementById("results-list").innerHTML="";
+  var btn = document.getElementById("gen-btn");
+  btn.innerHTML = "<span style='display:flex;align-items:center;justify-content:center;gap:12px'><div class='spinner' style='width:18px;height:18px;border:2.5px solid rgba(255,255,255,0.2);border-top-color:#fff;flex-shrink:0'></div><span>Generation du texte...</span></span>";
+
+  try {
+    state.lastSubject=subject;
+    var raw = await callClaude(buildPrompt(subject));
+    if(!raw){throw new Error("Claude n a renvoye aucun texte. Reessaie.");}
+    var stories = [];
+    if(state.format==="single") {
+      stories = [{text:raw, type:null, label:"Story", idx:0}];
+    } else {
+      var json = parseStories(raw);
+      if(!json.s1||!json.s2||!json.s3){throw new Error("Reponse incomplete de Claude. Reessaie.");}
+      stories = [
+        {text:json.s1, type:"sondage",     label:"Story 1 - Sondage",     idx:0},
+        {text:json.s2, type:"explication",  label:"Story 2 - Explication",  idx:1},
+        {text:json.s3, type:"cta",          label:"Story 3 - CTA",          idx:2}
+      ];
+    }
+    stories.forEach(function(st){var h=HUMAN.clean(st.text);st.text=h.text;st.ch=h.changes;});
+    btn.innerHTML = "<span style='display:flex;align-items:center;justify-content:center;gap:12px'><div class='spinner' style='width:18px;height:18px;border:2.5px solid rgba(255,255,255,0.2);border-top-color:#fff;flex-shrink:0'></div><span>Creation des visuels...</span></span>";
+    var results = [];
+    for(var si=0;si<stories.length;si++) {
+      var s = stories[si];
+      var photo = state.photos.length>0 ? state.photos[si%state.photos.length] : null;
+      var url = await makeStory(s.text, s.type, state.sport, s.idx, photo, state.structure);
+      results.push({text:s.text, label:s.label, url:url, type:s.type, idx:s.idx, photo:photo, ch:s.ch||[]});
+    }
+    renderResults(results);
+  } catch(e) {
+    var em = document.getElementById("error-msg");
+    em.textContent = "Erreur : "+e.message;
+    em.classList.remove("hidden");
+  }
+  state.loading=false;
+  btn.innerHTML="Generer les stories";
+  updateBtn();
+}
+
+function setF(ctx,font){
+  ctx.font=font;
+  var m=String(font).match(/(\d+)px/);
+  if(m&&String(ctx.font).indexOf(m[1]+"px")<0){ctx.font="bold "+m[1]+"px sans-serif";}
+}
+function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath();}
+
+var FONT = "Arial, Helvetica, sans-serif";
+
+function wrapText(ctx,text,maxW,font){
+  setF(ctx,font);
+  var words=String(text).split(/\s+/),lines=[],cur="",t,i;
+  for(i=0;i<words.length;i++){
+    t=cur?cur+" "+words[i]:words[i];
+    if(ctx.measureText(t).width>maxW&&cur){lines.push(cur);cur=words[i];}else{cur=t;}
+  }
+  if(cur){lines.push(cur);}
+  return lines;
+}
+
+function loadImg(src){return new Promise(function(res,rej){var img=new Image();img.onload=function(){res(img);};img.onerror=rej;img.src=src;});}
+
+async function getBg(userB64){
+  if(userB64){try{return await loadImg(userB64);}catch(e){}}
+  return null;
+}
+
+/* ---------- fonds generes automatiquement (aucune image externe) ---------- */
+function rng(seed){var s=(seed*2654435761)>>>0;return function(){s=(s*1664525+1013904223)>>>0;return s/4294967296;};}
+
+function skyFill(ctx,W,H,c0,c1,c2){
+  var g=ctx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,c0);g.addColorStop(0.55,c1);g.addColorStop(1,c2);
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+}
+function disc(ctx,x,y,r,fill){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=fill;ctx.fill();}
+function dots(ctx,W,H,seed,n,color){var r=rng(seed),i;ctx.fillStyle=color;for(i=0;i<n;i++){ctx.beginPath();ctx.arc(r()*W,r()*H*0.8,1+r()*3,0,Math.PI*2);ctx.fill();}}
+
+function ridge(ctx,W,H,baseY,amp,steps,seed,fill,cap){
+  var r=rng(seed),pts=[],i,p,d;
+  for(i=0;i<=steps;i++){pts.push([W*i/steps,baseY-amp*(0.2+0.8*r())*(i%2===0?1:0.4)]);}
+  ctx.beginPath();ctx.moveTo(0,H);
+  for(i=0;i<pts.length;i++){ctx.lineTo(pts[i][0],pts[i][1]);}
+  ctx.lineTo(W,H);ctx.closePath();
+  ctx.fillStyle=fill;ctx.fill();
+  if(cap){
+    ctx.save();ctx.clip();ctx.fillStyle=cap;
+    for(i=1;i<pts.length-1;i++){
+      p=pts[i];
+      if(p[1]<pts[i-1][1]&&p[1]<pts[i+1][1]){
+        d=amp*0.34;
+        ctx.beginPath();ctx.moveTo(p[0],p[1]-2);ctx.lineTo(p[0]-d*0.7,p[1]+d);ctx.lineTo(p[0]-d*0.25,p[1]+d*0.7);ctx.lineTo(p[0],p[1]+d*1.05);ctx.lineTo(p[0]+d*0.3,p[1]+d*0.72);ctx.lineTo(p[0]+d*0.7,p[1]+d);ctx.closePath();ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+}
+
+function waveY(x,len,amp,ph){return Math.sin(x/len*6.2832+ph)*amp+Math.sin(x/len*12.566+ph*1.7)*amp*0.35;}
+function waves(ctx,W,H,baseY,amp,len,ph,fill,foam){
+  var x,y;
+  ctx.beginPath();ctx.moveTo(0,H);
+  for(x=0;x<=W;x+=10){ctx.lineTo(x,baseY+waveY(x,len,amp,ph));}
+  ctx.lineTo(W,H);ctx.closePath();ctx.fillStyle=fill;ctx.fill();
+  if(foam){
+    ctx.beginPath();
+    for(x=0;x<=W;x+=10){y=baseY+waveY(x,len,amp,ph);if(x===0){ctx.moveTo(x,y);}else{ctx.lineTo(x,y);}}
+    ctx.strokeStyle=foam;ctx.lineWidth=5;ctx.stroke();
+  }
+}
+
+function skyline(ctx,W,baseY,seed,fill,win){
+  var r=rng(seed),x=-10,w,h,wx,wy;
+  while(x<W){
+    w=70+r()*100;h=140+r()*420;
+    ctx.fillStyle=fill;ctx.fillRect(x,baseY-h,w,h+1400);
+    if(win){ctx.fillStyle=win;for(wy=baseY-h+26;wy<baseY-24;wy+=46){for(wx=x+14;wx<x+w-20;wx+=28){if(r()>0.62){ctx.fillRect(wx,wy,12,18);}}}}
+    x+=w+6;
+  }
+}
+function ramp(ctx,x,y,w,h,fill){ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(x+w*0.7,y,x+w,y-h);ctx.lineTo(x+w,y+h*2);ctx.lineTo(x,y+h*2);ctx.closePath();ctx.fillStyle=fill;ctx.fill();}
+function qpipe(ctx,yBase,hgt,xEnd,fill){ctx.beginPath();ctx.moveTo(0,yBase+400);ctx.lineTo(0,yBase-hgt);ctx.quadraticCurveTo(0,yBase,xEnd,yBase);ctx.lineTo(xEnd,yBase+400);ctx.closePath();ctx.fillStyle=fill;ctx.fill();}
+function pines(ctx,W,baseY,seed,fill){var r=rng(seed),x=20,h,w;while(x<W){h=70+r()*90;w=h*0.5;ctx.beginPath();ctx.moveTo(x,baseY);ctx.lineTo(x+w/2,baseY-h);ctx.lineTo(x+w,baseY);ctx.closePath();ctx.fillStyle=fill;ctx.fill();x+=w+8+r()*40;}}
+function slashes(ctx,W,H,seed,color){var r=rng(seed),i,x,y,l;ctx.strokeStyle=color;ctx.lineWidth=4;for(i=0;i<16;i++){x=r()*W;y=r()*H*0.55;l=120+r()*240;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+l*0.5,y-l);ctx.stroke();}}
+
+function drawScene(ctx,W,H,sport,idx){
+  var s=idx*11+5,i;
+  skyFill(ctx,W,H,"#031a1a","#0a4f4b","#14867f");
+  disc(ctx,W*(0.74-idx*0.12),H*0.30,150,"rgba(150,255,240,0.10)");
+  disc(ctx,W*(0.74-idx*0.12),H*0.30,90,"rgba(190,255,248,0.16)");
+  if(sport==="Snowboard"||sport==="Ski"||sport==="Ski/Snow"){
+    dots(ctx,W,H,s,70,"rgba(220,255,252,0.55)");
+    ridge(ctx,W,H,H*0.70,360,6,s+1,"#0f6762","rgba(225,255,252,0.30)");
+    ridge(ctx,W,H,H*0.80,290,7,s+2,"#0a4b48","rgba(190,245,240,0.24)");
+    ridge(ctx,W,H,H*0.90,200,8,s+3,"#06302f",null);
+  }else if(sport==="Surf"||sport==="Wakeboard"){
+    waves(ctx,W,H,H*0.60,26,520,s,"#0f6f69","rgba(210,255,250,0.55)");
+    waves(ctx,W,H,H*0.69,36,430,s+2,"#0b5651","rgba(220,255,252,0.65)");
+    waves(ctx,W,H,H*0.79,46,380,s+4,"#073d3a","rgba(230,255,252,0.75)");
+    waves(ctx,W,H,H*0.90,40,330,s+6,"#04282a",null);
+  }else if(sport==="Skate"||sport==="Roller"||sport==="Trottinette freestyle"){
+    skyline(ctx,W,H*0.70,s,"#0a4b48","rgba(150,255,240,0.16)");
+    skyline(ctx,W,H*0.80,s+3,"#06302f","rgba(150,255,240,0.12)");
+    ctx.fillStyle="#04201f";ctx.fillRect(0,H*0.88,W,H);
+    qpipe(ctx,H*0.90,400,W*0.6,"#0d5f5a");
+    slashes(ctx,W,H,s,"rgba(190,255,248,0.14)");
+  }else if(sport==="VTT BMX"){
+    waves(ctx,W,H,H*0.66,40,900,s,"#0f6762",null);
+    pines(ctx,W,H*0.68,s+1,"#0a4b48");
+    waves(ctx,W,H,H*0.76,34,760,s+2,"#0a4b48",null);
+    waves(ctx,W,H,H*0.90,24,640,s+4,"#05292a",null);
+  }else{
+    for(i=0;i<5;i++){ctx.beginPath();ctx.arc(W*0.5,H*0.58,260+i*150,0,Math.PI*2);ctx.strokeStyle="rgba(150,255,240,"+(0.16-i*0.026)+")";ctx.lineWidth=4;ctx.stroke();}
+    slashes(ctx,W,H,s,"rgba(190,255,248,0.16)");
+    ridge(ctx,W,H,H*0.86,200,8,s+3,"#06302f",null);
+  }
+}
+
+function tint(ctx,W,H,k){
+  var g=ctx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,"rgba(1,22,22,"+(0.62*k)+")");
+  g.addColorStop(0.45,"rgba(0,92,87,"+(0.34*k)+")");
+  g.addColorStop(1,"rgba(1,20,20,"+(0.78*k)+")");
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+}
+
+/* ---------- texte net (ombre decalee, pas de flou) ---------- */
+function fitText(ctx,text,maxW,maxH,startFs,minFs,weight){
+  var fs=startFs,lines=[];
+  while(fs>=minFs){lines=wrapText(ctx,text,maxW,weight+" "+fs+"px "+FONT);if(lines.length*fs*1.22<=maxH){break;}fs-=4;}
+  if(fs<minFs){fs=minFs;lines=wrapText(ctx,text,maxW,weight+" "+fs+"px "+FONT);}
+  return {fs:fs,lines:lines,lh:fs*1.22,h:lines.length*fs*1.22};
+}
+function drawLines(ctx,lines,fs,lh,x,top,weight,color,align){
+  var i;
+  setF(ctx,weight+" "+fs+"px "+FONT);ctx.textAlign=align;ctx.textBaseline="top";
+  for(i=0;i<lines.length;i++){
+    ctx.fillStyle="rgba(0,0,0,0.38)";ctx.fillText(lines[i],x,top+i*lh+3);
+    ctx.fillStyle=color;ctx.fillText(lines[i],x,top+i*lh);
+  }
+}
+function lead(ctx,W,top,kick){
+  var y=top-46;
+  rr(ctx,W/2-50,y,100,6,3);ctx.fillStyle="#5eead4";ctx.fill();
+  if(kick){setF(ctx,"700 28px "+FONT);ctx.fillStyle="rgba(255,255,255,0.8)";ctx.textAlign="center";ctx.textBaseline="bottom";ctx.fillText(kick,W/2,y-18);}
+}
+
+function parsePoints(text){
+  var t=String(text).trim();
+  var parts=t.split(/\n+/).map(function(p){return p.trim();}).filter(function(p){return p;});
+  if(parts.length<2){parts=t.split(/\s+(?=\d\/\s)/).map(function(p){return p.trim();}).filter(function(p){return p;});}
+  return parts.map(function(p){
+    p=p.replace(/^\d\/\s*/,"");
+    var m=p.split(/\s[-\u2013\u2014]\s/);
+    if(m.length>1){return {title:m[0],body:m.slice(1).join(" - ")};}
+    return {title:"",body:p};
+  });
+}
+
+function layoutPoints(ctx,pts,W,PAD,scale){
+  var n=pts.length,tFs=Math.round((n===2?52:46)*scale),bFs=Math.round((n===2?42:37)*scale);
+  var tx=PAD+112,mw=W-PAD-tx,gap=Math.round(56*scale),rows=[],total=0,i,p,tl,bl,h;
+  for(i=0;i<n;i++){
+    p=pts[i];
+    tl=p.title?wrapText(ctx,p.title,mw,"800 "+tFs+"px "+FONT):[];
+    bl=wrapText(ctx,p.body,mw,"400 "+bFs+"px "+FONT);
+    h=tl.length*tFs*1.2+(tl.length?10:0)+bl.length*bFs*1.3;
+    if(h<84){h=84;}
+    rows.push({tl:tl,bl:bl,h:h});total+=h;
+  }
+  total+=(n-1)*gap;
+  return {rows:rows,total:total,tFs:tFs,bFs:bFs,tx:tx,gap:gap};
+}
+
+async function makeStory(text,type,sport,idx,userB64,structure){
+  var W=1080,H=1920,PAD=90,i;
+  var canvas=document.createElement("canvas");canvas.width=W;canvas.height=H;
+  var ctx=canvas.getContext("2d");
+  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
+  text=String(text||"").replace(/^[\s"\u00ab\u00bb\u201c\u201d]+|[\s"\u00ab\u00bb\u201c\u201d]+$/g,"");
+
+  /* fond : ta photo, sinon un fond genere automatiquement */
+  var bg=await getBg(userB64);
+  if(bg){
+    var sc=Math.max(W/bg.width,H/bg.height),sw=bg.width*sc,sh=bg.height*sc;
+    ctx.drawImage(bg,(W-sw)/2,(H-sh)/2,sw,sh);
+    tint(ctx,W,H,1);
+  }else{
+    drawScene(ctx,W,H,sport,idx);
+    tint(ctx,W,H,0.55);
+  }
+
+  /* ligne du haut (zone de securite Instagram : 250 px) : logo minuscule + bulle du sport a droite du logo */
+  var rowY=262,rowH=56,cy=rowY+rowH/2;
+  var LOGO_W=150; /* largeur du logo en px sur 1080 : change ce nombre pour l agrandir ou le reduire */
+  var logo=null,lh=0,label="",pw=0,hasPill=!!(sport&&sport!=="Tous sports");
+  try{logo=await loadImg("data:image/png;base64,"+LOGO_B64);lh=Math.round(LOGO_W*logo.height/logo.width);}catch(e){logo=null;}
+  if(hasPill){setF(ctx,"700 26px "+FONT);label=sport.toUpperCase();pw=ctx.measureText(label).width+52;}
+  var gw=(logo?LOGO_W:0)+((logo&&hasPill)?20:0)+(hasPill?pw:0);
+  var hx=(W-gw)/2;
+  if(logo){ctx.globalAlpha=0.92;ctx.drawImage(logo,hx,cy-lh/2,LOGO_W,lh);ctx.globalAlpha=1;hx+=LOGO_W+(hasPill?20:0);}
+  if(hasPill){
+    rr(ctx,hx,rowY,pw,rowH,28);ctx.fillStyle="rgba(0,0,0,0.38)";ctx.fill();
+    ctx.lineWidth=2;ctx.strokeStyle="rgba(255,255,255,0.6)";ctx.stroke();
+    setF(ctx,"700 26px "+FONT);ctx.fillStyle="#ffffff";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(label,hx+pw/2,cy+1);
+  }
+  if(type){
+    var sx=W-PAD-3*44-2*10;
+    for(i=0;i<3;i++){rr(ctx,sx+i*54,cy-4,44,8,4);ctx.fillStyle=(i===idx)?"#ffffff":"rgba(255,255,255,0.32)";ctx.fill();}
+  }
+
+  /* zone de texte */
+  var kick={sondage:"SONDAGE",explication:"EXPLICATION",cta:"PASSE A L ACTION"}[type]||"";
+  var zTop=380,zBot=H-300,above=kick?110:64,opts="",pts=null,below=0;
+  if(type==="sondage"){
+    var mm=text.match(/\(([^()\/]+)\/([^()]+)\)\s*[?.!]*\s*$/);
+    if(mm){opts=mm[0].replace(/^\s*\(|\)[\s?.!]*$/g,"").split("/").map(function(o){return o.trim();}).filter(function(o){return o;}).join("   /   ");text=text.replace(mm[0],"").trim();below=100;}
+  }
+  var V=null,vh=0;
+  if(type==="explication"){var nl=text.indexOf("\n");if(nl>0&&!/^\s*1\//.test(text)){var vt=text.slice(0,nl).trim(),rest=text.slice(nl+1).trim();if(vt&&rest&&vt.split(/\s+/).length<=16){V=fitText(ctx,vt,W-PAD*2,260,64,40,"800");vh=V.h+40;text=rest;}}}
+  if(type==="explication"&&/^\s*1\//.test(text)){pts=parsePoints(text);if(pts.length<2){pts=null;}}
+  if(type==="cta"){below=210;}
+  var maxH=(zBot-zTop)-above-below;maxH-=vh;
+
+  if(pts){
+    var L=null,scale,y,p,r,j,ty;
+    for(scale=1;scale>=0.5;scale-=0.05){L=layoutPoints(ctx,pts,W,PAD,scale);if(L.total<=maxH){break;}}
+    y=zTop+((zBot-zTop)-(above+vh+L.total))/2+above;
+    lead(ctx,W,y,kick);
+    if(V){drawLines(ctx,V.lines,V.fs,V.lh,W/2,y,"800","#7ff5e8","center");y+=vh;}
+    for(i=0;i<pts.length;i++){
+      r=L.rows[i];
+      ctx.beginPath();ctx.arc(PAD+42,y+42,42,0,Math.PI*2);ctx.fillStyle="#5eead4";ctx.fill();
+      setF(ctx,"800 44px "+FONT);ctx.fillStyle="#04302e";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(String(i+1),PAD+42,y+44);
+      ty=y;
+      if(r.tl.length){drawLines(ctx,r.tl,L.tFs,L.tFs*1.2,L.tx,ty,"800","#ffffff","left");ty+=r.tl.length*L.tFs*1.2+10;}
+      drawLines(ctx,r.bl,L.bFs,L.bFs*1.3,L.tx,ty,"400","rgba(255,255,255,0.93)","left");
+      y+=r.h;
+      if(i<pts.length-1){ctx.fillStyle="rgba(255,255,255,0.18)";ctx.fillRect(PAD,y+L.gap/2-1,W-PAD*2,2);y+=L.gap;}
+    }
+  }else{
+    var startFs=(type==="explication")?70:((type==="sondage")?92:((type==="cta")?84:104));
+    var F=fitText(ctx,text,W-PAD*2,maxH,startFs,38,"800");
+    var tTop=zTop+((zBot-zTop)-(above+vh+F.h+below))/2+above;
+    lead(ctx,W,tTop,kick);
+    if(V){drawLines(ctx,V.lines,V.fs,V.lh,W/2,tTop,"800","#7ff5e8","center");tTop+=vh;}
+    drawLines(ctx,F.lines,F.fs,F.lh,W/2,tTop,"800","#ffffff","center");
+    if(opts){var ofs=46;setF(ctx,"700 "+ofs+"px "+FONT);while(ofs>28&&ctx.measureText(opts).width>W-PAD*2){ofs-=2;setF(ctx,"700 "+ofs+"px "+FONT);}ctx.textAlign="center";ctx.textBaseline="top";ctx.fillStyle="#7ff5e8";ctx.fillText(opts,W/2,tTop+F.h+44);}
+    if(type==="cta"){
+      var bW=760,bH=124,bX=(W-bW)/2,bY=tTop+F.h+64;
+      var lab=(state.cta==="start")?"DM MOI START":"DM MOI ATHL\u00c8TE";
+      rr(ctx,bX,bY,bW,bH,62);ctx.fillStyle="#ffffff";ctx.fill();
+      setF(ctx,"800 46px "+FONT);
+      var tw=ctx.measureText(lab).width,gx=bX+bW/2-(tw+56)/2,by=bY+bH/2;
+      ctx.fillStyle="#04403d";ctx.textAlign="left";ctx.textBaseline="middle";ctx.fillText(lab,gx,by+2);
+      var ax=gx+tw+22;
+      ctx.strokeStyle="#04403d";ctx.lineWidth=6;ctx.lineCap="round";ctx.lineJoin="round";
+      ctx.beginPath();ctx.moveTo(ax,by);ctx.lineTo(ax+30,by);ctx.moveTo(ax+18,by-12);ctx.lineTo(ax+30,by);ctx.lineTo(ax+18,by+12);ctx.stroke();
+    }
+  }
+  return canvas.toDataURL("image/png");
+}
+
+function renderResults(results) {
+  var list=document.getElementById("results-list");list.innerHTML="";
+  document.getElementById("results-label").textContent=results.length===1?"Story prete":results.length+" stories pretes";
+  window._urls=results.map(function(r){return r.url;});
+  window._txts=results.map(function(r){return r.text;});
+  results.forEach(function(p,i){
+    var card=document.createElement("div");card.className="card card-anim";
+    card.innerHTML="<div style='padding:14px 16px 10px;font-size:10px;color:#009691;font-weight:700;letter-spacing:.14em;text-transform:uppercase'>"+p.label+"</div>"
+      +"<div style='margin:0 auto 12px;max-width:340px;border-radius:12px;overflow:hidden;background:#0d8882'><img src='"+p.url+"' style='width:100%;height:auto;display:block'/></div><div id='tx"+i+"' style='margin:0 14px 12px;font-size:12px;line-height:1.5;color:#6b7f7e;white-space:pre-wrap'></div>"
+      +"<div style='padding:0 14px 10px'><button class='dl-btn' onclick='dlImg("+i+")'>Telecharger 1080x1920 PNG</button></div>"
+      +"<div style='padding:0 14px 14px'><button class='pill' id='cp"+i+"' style='width:100%;border-radius:10px;padding:11px;justify-content:center;display:flex;gap:7px;font-size:12px;border-color:#1e1e1e' onclick='cpTxt("+i+")'>Copier le texte</button></div>";
+    list.appendChild(card);
+    var tx=document.getElementById("tx"+i);if(tx){tx.textContent=p.text;}
+  });
+  document.getElementById("results-wrap").classList.remove("hidden");
+}
+
+function dataUrlToBlob(u){
+  var p=u.split(","),mime=p[0].match(/:(.*?);/)[1],bin=atob(p[1]),n=bin.length,a=new Uint8Array(n);
+  while(n--){a[n]=bin.charCodeAt(n);}
+  return new Blob([a],{type:mime});
+}
+function dlImg(i){
+  var name="optifitness_story_"+(i+1)+"_1080x1920.png";
+  var hint="Enregistrement indisponible ici : appuie longuement sur l image pour l enregistrer.";
+  var getCap=dlCap?Promise.resolve(dlCap):((window.claude&&typeof window.claude.use==="function")?window.claude.use("downloads"):Promise.resolve(null));
+  getCap.then(function(d){
+    if(!d){showErr(hint);return;}
+    return d.save({filename:name,data:dataUrlToBlob(window._urls[i])}).then(function(){
+      document.getElementById("error-msg").classList.add("hidden");
+    }).catch(function(e){
+      if(e&&e.code==="declined"){return;}
+      showErr(hint);
+    });
+  }).catch(function(){showErr(hint);});
+}
+function cpTxt(i){
+  var t=window._txts[i];
+  var done=function(){var b=document.getElementById("cp"+i);if(b){b.textContent="Copie !";b.style.color="#4ade80";b.style.borderColor="rgba(74,222,128,0.4)";setTimeout(function(){b.textContent="Copier le texte";b.style.color="";b.style.borderColor="#1e1e1e";},2000);}};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(function(){fb(t);done();});}else{fb(t);done();}
+}
+function fb(t){var ta=document.createElement("textarea");ta.value=t;ta.style.cssText="position:fixed;opacity:0;top:0;left:0";document.body.appendChild(ta);ta.focus();ta.select();try{document.execCommand("copy");}catch(e){}document.body.removeChild(ta);}
+
+(function(){
+ var CTXB="Contexte : Etienne est coach de preparation physique en ligne pour riders (ski, snowboard, surf, skate, VTT, BMX, roller, trottinette, wakeboard), Master en entrainement et optimisation de la performance, methode inspiree du rugby, marque Opti FITNESS. N invente AUCUN prix, resultat chiffre, temoignage ni promesse garantie. Reste sur ce contexte. ";
+ var ENDB=" Termine par une invitation naturelle a envoyer ATHLETE en DM.";
+ var MORE={
+  "Mon coaching et mes offres":[
+   ["Bilan physique de debut de suivi","Explique a quoi sert le bilan de depart : des tests simples pour connaitre les points forts et les points faibles du rider avant de construire son programme."],
+   ["Un programme cale sur ta saison","Explique que le programme suit le calendrier du rider : pre-saison, saison et hors saison n ont pas les memes objectifs."],
+   ["Coaching a distance : comment ca marche","Explique simplement le suivi en ligne : programme envoye, echanges reguliers, ajustements selon les retours du rider."],
+   ["Corriger ta technique en video","Explique que le rider peut filmer ses exercices pour recevoir des corrections de technique."],
+   ["S entrainer sans salle avec mon suivi","Explique que le programme peut s adapter au materiel disponible, meme sans salle de sport."],
+   ["Prepa pour les competiteurs","Presente l accompagnement des riders qui preparent des competitions : arriver en forme le jour J."],
+   ["Prepa pour les moniteurs","Presente l accompagnement des moniteurs qui enchainent les journees sur la neige ou sur l eau et veulent tenir toute la saison."],
+   ["Reprendre apres une longue coupure","Explique comment le suivi aide a reprendre progressivement apres plusieurs mois sans entrainement."],
+   ["Lever l objection : pas assez bon","Reponds a l objection je suis pas assez bon pour avoir un coach : le suivi s adapte a tous les niveaux."],
+   ["Lever l objection : le prix","Reponds a l objection c est trop cher en parlant de ce que le rider gagne en saison, sans citer AUCUN prix."],
+   ["Les questions avant de commencer","Reponds aux questions les plus courantes avant de commencer un suivi : niveau requis, materiel, temps necessaire."],
+   ["Hors saison : le meilleur moment","Explique pourquoi la hors saison est le meilleur moment pour construire son physique avec un suivi."]
+  ],
+  "Prevention blessures":["Genou qui rentre : le reperer seul","Tester ta stabilite de cheville","Proteger ses genoux en snowboard","Les adducteurs : blessure sournoise du rider","Le mollet et le tendon d Achille","Prevenir les entorses en skate","Chutes en arriere : proteger le dos","Renforcer la nuque pour encaisser les chutes","Gainage anti-rotation pour proteger le dos","Mal au genou apres le ski : causes frequentes","La hanche du rider : mobilite et douleurs","Fin de saison : les blessures de fatigue","Materiel mal regle et blessures","Proteger ses poignets en BMX et VTT","L epaule en surf : prevenir les douleurs","Vieille entorse : renforcer la cheville","Routine anti-blessure de 10 minutes","Les receptions sur une jambe"],
+  "Force et puissance":["Le box jump : bien le faire","Le split squat bulgare pour le rider","Le hip thrust : utile pour la glisse","Le nordic curl : pourquoi il est sous-cote","Les sauts lateraux pour le ski","Le kettlebell swing pour l explosivite","Le haut du corps chez les riders","Tractions : utiles pour le rider ?","Le gainage dynamique","Exos en desequilibre : utiles ou gadget","Combien de series et de repetitions","Combien de seances par semaine","Force sans materiel : les bases","Les mollets : moteur de la reception","Atterrir en douceur : le travail excentrique","Musculation en saison : garder ses acquis"],
+  "Recuperation et charge":["La sieste : recup sous-cotee","Ecrans et sommeil avant une grosse journee","Rouleau de massage : ce que ca fait","Jour off : quoi faire vraiment","Recuperer apres une grosse chute","Alcool et recuperation","Stress et recuperation","Recuperer en voyage et en van","Rider tous les jours : organiser la semaine","Les signes qu il faut se reposer","Courbatures du lendemain : que faire","Respirer pour mieux recuperer","Recup des jambes apres une journee de ski","Alterner recup et entrainement sur la saison"],
+  "Mental et performance":["Revenir apres une blessure : la peur","Gerer une mauvaise journee de ride","Le dialogue interne avant un drop","Decouper un trick en petites etapes","Rider en groupe : la pression des potes","Objectifs de process plutot que de resultat","Garder la motivation hors saison","Accepter de progresser lentement","Se filmer pour progresser","Rider seul ou accompagne","Le plateau de progression : le depasser","Ancrer une reussite dans sa tete","La fatigue mentale en fin de saison"],
+  "Ski et snowboard":["Prepa freestyle pour le snowpark","Prepa pour le freeride et le hors-piste","Ski de randonnee : la prepa cardio","Le carving : les muscles qui comptent","Snowboard : se renforcer pour les rotations","Les jambes qui tremblent en fin de journee","Mobilite de cheville et chaussures de ski","Le dos et le snowboard","S echauffer sur le telesiege","Reprendre le ski apres des annees","Skier plus longtemps dans la journee","Ski et genoux apres 40 ans","Neige lourde de printemps : la prepa","Exos a faire le soir au chalet"],
+  "Nutrition":["Garder de l energie toute la journee au ski","Le repas du soir apres le ride","Fruits et legumes pour la recup","Manger simple et bien dans un van","Le sucre pendant l effort","Fatigue et alimentation : les bases","S entrainer a jeun : bonne idee ?","Prendre du muscle quand on est rider","Perdre du gras sans perdre ses jambes","Eau, electrolytes et altitude"],
+  "Autres sports":["Surf : la rame et les epaules","Surf : un take-off plus rapide","Skate : encaisser les receptions","VTT enduro : tenir les longues descentes","BMX : le haut du corps au pumptrack","Wakeboard : le dos et la traction","Kitesurf et windsurf : la prepa du tronc","Trottinette freestyle : les receptions","Roller : le travail des chevilles","L ete : rester en forme pour l hiver"],
+  "Idees libres (sans etude)":["Une semaine type de prepa","Progresser avec 2 seances par semaine","Etirements : les idees recues","Le cardio pour le rider : utile ?","Les 5 minutes avant la premiere descente","Le materiel minimum pour s entrainer","Un exo a tester ce soir","Vrai ou faux : idees recues du rider","Ce que le rugby apporte au rider","Check-list du rider avant la saison","Les exos que je ne fais plus faire","3 exos, 10 minutes, zero materiel","Ce que je vois sur les pistes","Le test de force du rider","Les excuses qu on se donne","La seance du dimanche","Le conseil le plus simple pour progresser","Ce que les pros font et que les amateurs zappent"]
+ };
+ TOPICS.forEach(function(c){(MORE[c.c]||[]).forEach(function(x){c.i.push(Array.isArray(x)?{t:x[0],f:"",b:CTXB+x[1]+ENDB,p:null,d:null}:{t:x,f:"",p:null,d:null});});});
+})();
+initTopics();
+init();
+
+const BIBLIO=[];/* accroches supprimees
+ {n:"Confession du coût",m:"[Durée ou montant précis], c’est ce que m’a coûté [une erreur].",x:"6 semaines sans skier, c’est ce que m’a coûté une entorse mal soignée.",e:"6 SEMAINES PERDUES",u:"Créer la confiance vite : les gens regardent jusqu’au bout quand c’est toi qui as eu tort.",p:"Un faux coût (« ça m’a coûté ma confiance ») ou un vécu inventé.",f:"v"},
+ {n:"Ordre inversé",m:"Arrête [geste courant]. Fais [alternative] à la place.",x:"Arrête de t’étirer avant ta première descente. Fais 3 minutes de sauts à la place.",e:"ARRÊTE ÇA",u:"Casser une habitude répandue et donner tout de suite quoi faire.",p:"Interdire sans donner l’alternative dans la même phrase."},
+ {n:"Ce qu’on ne te dit pas",m:"Personne ne te dit que [vérité qui dérange sur ce qu’il veut].",x:"Personne ne te dit que ton premier backflip se prépare dans une salle, pas sur le kicker.",e:"PERSONNE NE TE LE DIT",u:"Révéler un point aveugle sur l’objectif du rider.",p:"Une « vérité » que tout le monde connaît déjà."},
+ {n:"Le remplacement",m:"[Exercice simple] remplace [chose chère ou longue].",x:"Une marche d’escalier remplace la machine à mollets de ta salle.",e:"0 € DE MATÉRIEL",u:"Enlever une excuse (matériel, salle, temps).",p:"Un remplacement qui ne fait pas vraiment le même travail."},
+ {n:"Temps compressé",m:"Avant, [ça prenait longtemps]. Maintenant, [temps court].",x:"Mon échauffement avant le ski durait 20 minutes. Il en dure 4 maintenant.",e:"20 MIN → 4 MIN",u:"Montrer un gain d’efficacité concret.",p:"Des durées inventées.",f:"v"},
+ {n:"Le relevé",m:"J’ai fait [chose] pendant [N jours]. Voilà les vrais chiffres.",x:"Nordic curls 2 fois par semaine pendant 8 semaines : voilà ce qui a bougé.",e:"8 SEMAINES DE NORDIC",u:"Preuve par tes propres mesures.",p:"Des chiffres pas mesurés.",f:"v"},
+ {n:"Mauvaise façon, bonne façon",m:"Tu fais [exercice] de travers, et ce n’est pas ta faute. [La correction].",x:"Tu fais ta chaise contre le mur de travers, et ce n’est pas ta faute : genoux au-dessus des chevilles, cuisses à 90°.",e:"TU LE FAIS DE TRAVERS",u:"Corriger un exercice très pratiqué sans culpabiliser.",p:"Humilier le viewer au lieu de l’aider."},
+ {n:"Fuite d’initié",m:"[Ton poste ou ton expérience]. Voilà ce qu’on ne dit jamais à voix haute.",x:"Moniteur de ski l’hiver, prépa physique le reste de l’année : voilà ce que je vois sur les pistes et que personne ne corrige.",e:"CE QU’ON NE DIT PAS",u:"Utiliser ta double casquette moniteur et préparateur.",p:"Une « révélation » banale ou inventée.",f:"v"},
+ {n:"Pique-moi ça",m:"Pique-moi [cette routine, ce test, ce protocole].",x:"Pique-moi cette routine de 4 minutes avant ta première descente.",e:"PIQUE-LA",u:"Sauvegardes : on garde ce qu’on peut refaire.",p:"Promettre une routine qu’on ne donne pas en entier."},
+ {n:"Si tu…, regarde",m:"Si tu [situation précise], ces [durée courte] règlent le problème.",x:"Si tes cuisses brûlent après 3 virages, ces 30 secondes vont t’intéresser.",e:"CUISSES EN FEU ?",u:"Toucher exactement les riders concernés.",p:"Une situation si large qu’elle ne vise personne."},
+ {n:"Liste avec préférée",m:"[N] [choses] pour [résultat]. La n°[k], personne ne la fait.",x:"3 exos pour protéger tes genoux au ski. Le 3e, personne ne le fait.",e:"LE 3e, PERSONNE",u:"Rétention jusqu’au bout de la liste.",p:"Une liste trop longue pour la durée de la vidéo."},
+ {n:"L’objection",m:"« [Objection que les riders disent vraiment]. » OK. Voilà la version qui marche quand même.",x:"« J’ai pas le temps de m’entraîner avant la saison. » OK. Voilà la version en 10 minutes.",e:"PAS LE TEMPS ?",u:"Lever un frein à passer à l’action.",p:"Une objection que personne ne fait : prends-la dans tes commentaires."},
+ {n:"Avant / après à l’écran",m:"[On voit l’avant]. [On voit l’après]. [Une phrase sur le levier].",x:"Réception genoux qui rentrent, puis genoux alignés : 3 semaines de squats sur une jambe.",e:"AVANT / APRÈS",u:"Quand l’image prouve à elle seule.",p:"Un avant mis en scène ou un après sans lien avec l’exercice.",f:"v"},
+ {n:"L’interpellation",m:"[Groupe précis], c’est celui-là que tu zappes.",x:"Snowboardeurs, c’est le muscle que vous zappez tous.",e:"SNOWBOARDEURS 👀",u:"Faire dire « c’est moi » à un groupe précis.",p:"Un groupe trop vague (« les sportifs »)."},
+ {n:"L’échec raconté",m:"Mes [N] premières [tentatives] n’ont rien donné. Voilà ce qui a changé à la [N+1].",x:"Mes 10 premiers backflips au trampoline, je les ai tous ratés. Voilà ce qui a changé au 11e.",e:"10 RATÉS, PUIS…",u:"Rendre un conseil crédible par l’échec vécu.",p:"Un échec inventé.",f:"v"},
+ {n:"La question telle quelle",m:"« [Question exacte d’un abonné] », on me la pose chaque semaine.",x:"« Je dois faire de la muscu avant le ski ou pas ? » On me la pose chaque semaine.",e:"LA QUESTION DE LA SEMAINE",u:"Répondre à une vraie question de ton audience.",p:"Inventer la question : prends-la dans les commentaires."},
+ {n:"Face à face",m:"[A] contre [B] pour [objectif] : l’un des deux transfère beaucoup mieux.",x:"Squat lourd contre squat sauté pour ton ski : l’un des deux transfère beaucoup mieux.",e:"A OU B ?",u:"Trancher un débat d’entraînement.",p:"Un duel sans vrai gagnant, ou un gagnant non défendable."},
+ {n:"Démarrage en pleine action",m:"[La vidéo commence au milieu de l’exercice.] Regarde ce que ça fait.",x:"Plan d’un Nordic curl déjà en cours : « Regarde ce que ça fait à tes ischios. »",e:"REGARDE",u:"Gagner les 2 premières secondes par le mouvement.",p:"Une image immobile au départ."},
+ {n:"La date butoir",m:"[Échéance réelle] dans [délai]. Fais [action] avant.",x:"Les stations ouvrent dans 3 semaines. Fais ces 2 séances avant.",e:"J-21",u:"Urgence de saison, réelle.",p:"Une fausse urgence ou une date fausse."},
+ {n:"La permission",m:"Tu n’as pas besoin de [ce que tout le monde dit qu’il faut].",x:"Tu n’as pas besoin d’une salle de sport pour préparer ta saison de ski.",e:"PAS BESOIN DE SALLE",u:"Enlever une barrière à l’entrée.",p:"Une permission qui pousse à prendre un risque."},
+ {n:"Début en pleine phrase",m:"…et c’est là que [le tournant].",x:"…et c’est là que mon genou a lâché, en fin de journée, sur une piste facile.",e:"…ET LÀ",u:"Accrocher par une histoire déjà lancée.",p:"Une histoire qui ne mène à aucun conseil.",f:"v"},
+ {n:"Dicton retourné",m:"[Dicton connu, retourné].",x:"Plus tu skies le premier jour, moins tu skies dans la saison.",e:"PLUS = MOINS",u:"Marquer les esprits avec une idée reçue inversée.",p:"Une inversion qui n’est pas vraie."},
+ {n:"La statistique",m:"[N] % des [groupe] [fait surprenant].",x:"Moniteurs et patrouilleurs formés aux situations à risque : 62 % d’entorses graves du genou en moins (Ettlinger, 1995).",e:"-62 %",u:"Choc chiffré, quand une étude le permet.",p:"Un chiffre sans étude : interdit ici.",f:"e"},
+ {n:"La révélation",m:"Voilà [la nouvelle façon de faire une chose].",x:"Voilà l’échauffement que je fais faire avant la première descente.",e:"LE BON ÉCHAUFFEMENT",u:"Présenter une méthode comme un objet.",p:"Rien de nouveau dans ce qui est présenté."},
+ {n:"Le résultat de quelqu’un d’autre",m:"Un [rider] a [résultat] en [durée].",x:"Un rider que je prépare a arrêté d’avoir mal au genou en 4 semaines.",e:"4 SEMAINES",u:"Preuve sociale par un cas réel.",p:"Un client ou un résultat inventé.",f:"v"},
+ {n:"Le superlatif",m:"Le [plus sous-coté, seul, plus rapide] [chose], c’est [réponse].",x:"L’exo le plus sous-coté pour le ski, c’est la chaise sur une jambe.",e:"LE PLUS SOUS-COTÉ",u:"Donner une réponse nette et partageable.",p:"Un superlatif impossible à défendre."}];
+
+// ---------- Tendances du moment : formules relevées le 13/11/2026 sur 3 reels de référence (robin.dormion et « 5 hooks 10/10 pour coachs sportifs », parties 1 et 2) ----------
+const TEND_DATE="13/11/2026";
+const TENDANCES=[
+ {n:"Fais ces N choses",m:"Fais ces [N] choses pour [objectif] sur les [durée] prochain(e)s.",x:"Fais ces 3 choses pour ne pas avoir les cuisses en feu dès ton premier jour de ski, sur les 3 prochaines semaines.",e:"3 CHOSES · 3 SEMAINES",u:"Objectif précis + délai court : on sauvegarde pour le faire.",p:"Un objectif vague ou un délai qui ne tient pas."},
+ {n:"Comment, quand t’as zéro",m:"Comment [commencer une action] quand t’as zéro [ressource de départ] ?",x:"Comment préparer ta saison de ski quand t’as zéro matériel ?",e:"ZÉRO MATÉRIEL ?",u:"Lever le frein n°1 d’un débutant.",p:"Une ressource que personne ne pense manquer."},
+ {n:"Tu as compris le jour où",m:"Tu as compris [sujet] le jour où tu as testé [astuce précise].",x:"Tu as compris le carving le jour où tu as testé la chaise sur une jambe.",e:"LE JOUR OÙ TU AS TESTÉ…",u:"Relier une technique du sport à un exercice simple.",p:"Une astuce floue (« bien t’entraîner »)."},
+ {n:"Les signes bizarres",m:"Les signes bizarres qui apparaissent quand tu [erreur que la personne fait sans le savoir].",x:"Les signes bizarres qui apparaissent quand tes fessiers ne bossent pas en ski.",e:"LES SIGNES BIZARRES",u:"Autodiagnostic : le viewer cherche s’il a ces signes.",p:"Des signes inventés ou alarmistes, sans base."},
+ {n:"Vole ma routine",m:"Vole ma [ressource] si tu veux [résultat précis] avant [échéance].",x:"Vole ma routine de 12 minutes si tu veux tes premiers runs sans courbatures avant l’ouverture des stations.",e:"VOLE MA ROUTINE",u:"Sauvegardes et partages : une routine prête à l’emploi.",p:"Promettre un chiffre que la routine ne peut pas garantir."},
+ {n:"Vaut mieux un… qu’un…",m:"Vaut mieux un [X] qui [Y] qu’un [X] qui [Z].",x:"Vaut mieux un rider qui fait 10 minutes de gainage qu’un rider qui fait 2 heures de squat.",e:"VAUT MIEUX UN RIDER QUI…",u:"Opinion tranchée, facile à partager ou à contester en commentaire.",p:"Une comparaison fausse juste pour choquer."},
+ {n:"C’est ça que tu… ?",m:"C’est ça que tu [appelles / fais] [X] ?",x:"C’est ça que tu appelles un échauffement avant ta première descente ?",e:"C’EST ÇA TON ÉCHAUFFEMENT ?",u:"Interpellation directe sur une scène que tout le monde reconnaît.",p:"Humilier : la vidéo doit donner la bonne version."},
+ {n:"Les chiffres mentent pas",m:"Je déteste être cette personne, mais les chiffres mentent pas : [résultat d’étude].",x:"Je déteste être cette personne, mais les chiffres mentent pas : moniteurs formés aux situations à risque, 62 % d’entorses graves du genou en moins (Ettlinger, 1995).",e:"LES CHIFFRES MENTENT PAS",u:"Casser une croyance avec un chiffre sourcé.",p:"Un chiffre sans étude : interdit ici.",f:"e"},
+ {n:"Taguez-le",m:"Si quelqu’un connaît ce [rider / coach], taguez-le : je dois vraiment le remercier pour [conseil].",x:"Si quelqu’un connaît ce rider, taguez-le : je dois le remercier, il pose ses réceptions exactement comme il faut.",e:"TAGUEZ-LE 👀",u:"Commentaires et tags : chacun pense à quelqu’un.",p:"Utiliser la vidéo de quelqu’un sans droit : seulement tes images ou celles d’un rider d’accord."},
+ {n:"Les choses en boucle",m:"Les [exos / choses] que [mon rider] fait en boucle pour passer de [départ chiffré] à [résultat chiffré].",x:"Les 3 exos qu’un rider que je prépare fait en boucle pour passer de 2 à 6 heures de ski sans douleur au genou.",e:"2 H → 6 H",u:"Preuve par un cas réel chiffré.",p:"Un cas ou des chiffres inventés.",f:"v"},
+ {n:"Ma cliente / mon rider a…",m:"Mon rider a [résultat caché] et [résultat visible chiffré] à [âge] en changeant une seule chose [moment du quotidien].",x:"Un rider que je prépare a arrêté d’avoir mal au genou et tient 6 heures de ski à 41 ans, en changeant une seule chose à son échauffement.",e:"UNE SEULE CHOSE",u:"Transformation crédible, centrée sur un seul levier.",p:"Un résultat ou un âge inventé.",f:"v"},
+ {n:"J’ai appris que j’avais",m:"J’ai appris que j’avais [problème précis] à [âge], et personne ne m’a dit que [action simple] allait [le régler].",x:"J’ai appris que j’avais une cheville instable à 22 ans, et personne ne m’a dit que 2 minutes d’équilibre par jour allaient la régler.",e:"PERSONNE NE ME L’A DIT",u:"Confession qui crée la confiance, puis la solution.",p:"Un vécu inventé.",f:"v"},
+ {n:"J’ai passé une journée",m:"J’ai passé une journée [à faire X], faut vraiment que je te raconte.",x:"J’ai passé une journée à regarder des genoux rentrer sur les pistes de l’Alpe d’Huez, faut vraiment que je te raconte.",e:"FAUT QUE JE TE RACONTE",u:"Récit vécu qui tient jusqu’au bout.",p:"Une journée inventée.",f:"v"},
+ {n:"Réaction en 4 mots",m:"[Réaction très courte, 3 à 5 mots, sur une image qui parle d’elle-même].",x:"Ses genoux vivent en 2077 (sur une réception parfaite).",e:"SES GENOUX VIVENT EN 2077",u:"Arrêter le scroll par l’humour sur une image forte.",p:"Une image faible : la réaction ne marche que si l’image surprend."}].map(t=>({...t,t:1}));
+*/
+
+const HUMAN=(()=>{
+ const INV=/[\u200B-\u200D\u2060\uFEFF\u00AD\u180E\u061C\u200E\u200F\u2063]|[\u{E0000}-\u{E007F}]/gu;
+ const SPC=/[\u00A0\u202F\u2009\u2007\u2003\u2002]/g;
+ const SEP=/^[ \t]*[━─═▬_*~•·\-]{4,}[ \t]*$/gm;
+ // remplacements sûrs : [cherché, remplacement] ; "" = supprimé
+ const REP=[["il est important de noter que ",""],["il est important de souligner que ",""],["il convient de noter que ",""],["il convient de souligner que ",""],["force est de constater que ",""],["en effet, ",""],["en somme, ",""],["en conclusion, ",""],["en définitive, ",""],["au final, ",""],["afin de ","pour "],["afin d'","pour "],["de manière significative","nettement"],["de façon significative","nettement"],["significativement","nettement"],["considérablement","beaucoup"],["littéralement ",""],["véritablement","vraiment"],["tout simplement ",""],["une multitude de","plein de"],["un large éventail de","plein de"],["il est essentiel de ","il faut "],["il est crucial de ","il faut "],["il est primordial de ","il faut "],["boostent","augmentent"],["booster","augmenter"],["booste","augmente"]];
+ // signalés seulement : la tournure dépend du contexte
+ const FLAG=[["dans un monde où","Commence directement par ton idée."],["à l'ère de","Ouverture creuse, supprime-la."],["plongeons","Dis directement ce que tu montres."],["plonger dans","Remplace par « voir » ou supprime."],["levier","Dis ce que ça fait concrètement."],["game changer","Dis ce qui change, avec un geste ou un chiffre."],["véritable","Souvent inutile : supprime-le."],["crucial","Dis pourquoi, ou supprime."],["essentiel","Dis pourquoi, ou supprime."],["incontournable","Remplace par un fait."],["révolutionnaire","Remplace par un fait."],["sublimer","Mot de pub : décris l’effet réel."],["propulser","Décris l’effet réel."],["ça change tout","Dis ce qui change."],["laisse-moi t'expliquer","Explique directement."],["dans cette vidéo","Supprime, commence par l’info."],["on va voir ensemble","Supprime."],["accroche-toi","Supprime."],["n'hésite pas à","Donne l’action directe : « Sauvegarde », « Teste ce soir »."],["sans plus attendre","Supprime."],["tag un pote","Appât : garde une seule demande, ton CTA."],["identifie un pote","Appât : garde une seule demande, ton CTA."],["abonne-toi pour plus","Appât : garde une seule demande, ton CTA."],["double-tape","Appât : garde une seule demande, ton CTA."],["lâche un like","Appât : garde une seule demande, ton CTA."],["dis-moi en commentaire ce que tu en penses","Garde ton CTA « ATHLETE »."]];
+ const STRUCT=[
+  {id:"pas-x",re:/\b(?:ce n'est pas|c'est pas)\b[^.!?\n]{2,60}[,.;:]\s*c'est\b/gi,nom:"« Ce n’est pas X, c’est Y »",fix:"Dis directement Y, supprime la première moitié."},
+  {id:"pas-hache",re:/(?:^|[.!?]\s+)Pas (?:de |d'|du |des |un |une |que |juste |seulement )?[^.!?\n]{1,35}\.\s+(?:De |Du |Des |Juste |Une |Un |Que )?[^.!?\n]{1,35}\./gm,nom:"« Pas X. Y. » en phrases hachées",fix:"Fusionne en une phrase affirmative."},
+  {id:"non-seul",re:/\bnon seulement\b[^.!?\n]{2,80}\bmais (?:aussi|également)\b/gi,nom:"« Non seulement… mais aussi »",fix:"Garde la partie la plus forte, ou fais deux phrases."},
+  {id:"question",re:/^[ \t]*(?:pourquoi|résultat|le résultat|moralité|conclusion|la raison|le secret|la solution|le problème|la suite|la preuve)[ \t]*\?[ \t]*$/gim,nom:"Question rhétorique seule sur une ligne",fix:"Donne la réponse directement dans la phrase."},
+  {id:"rafale",re:/(?:^|[.!?]\s+)[A-ZÀ-Ý][\p{L}-]{2,15}\.\s+[A-ZÀ-Ý][\p{L}-]{2,15}\.\s+[A-ZÀ-Ý][\p{L}-]{2,15}\./gmu,nom:"Rafale de mots isolés (« Gratuit. Immédiat. Efficace. »)",fix:"Une phrase complète avec un seul mot fort."},
+  {id:"annonce",re:/\b(?:voici ce que j'ai appris|aujourd'hui,? on va voir|je vais te montrer comment)\b/gi,nom:"Annonce au lieu de l’info",fix:"Donne l’info tout de suite."},
+  {id:"sep",re:/^[ \t]*[━─═▬]{3,}[ \t]*$/gm,nom:"Barre de séparation",fix:"Saute une ligne à la place."}];
+ const escR=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/'/g,"['’]");
+ const wre=f=>new RegExp("(?<![\\p{L}])"+escR(f),"giu");
+ function clean(t){let s=String(t||"");const ch=[];const n=(re)=>((s.match(re)||[]).length);
+  let k=n(INV);if(k){s=s.replace(INV,"");ch.push(k+" caractère(s) invisible(s) supprimé(s)")}
+  s=s.replace(SPC," ");
+  k=n(SEP);if(k){s=s.replace(SEP,"");ch.push(k+" barre(s) de séparation retirée(s)")}
+  k=n(/—/g);if(k){s=s.replace(/[ \t]*—[ \t]*/g,", ");ch.push(k+" tiret(s) cadratin(s) → virgule")}
+  k=n(/–/g);if(k){s=s.replace(/(\d)\s*–\s*(\d)/g,"$1-$2").replace(/[ \t]+–[ \t]+/g,", ").replace(/–/g,"-");ch.push(k+" tiret(s) demi-cadratin(s) corrigé(s)")}
+  k=n(/[’‘“”…]/g);if(k){s=s.replace(/[’‘]/g,"'").replace(/[“”]/g,'"').replace(/…/g,"...");ch.push(k+" signe(s) typographique(s) de traitement de texte remplacé(s)")}
+  REP.forEach(([f,r])=>{const re=wre(f);const c=n(re);if(!c)return;s=s.replace(re,m=>{if(!r)return"\u0001";return m[0]!==m[0].toLowerCase()?r[0].toUpperCase()+r.slice(1):r});ch.push(`« ${f.trim()} » → ${r?"« "+r.trim()+" »":"supprimé"} (${c})`)});
+  s=s.replace(/(^|[.!?]\s+|\n[ \t]*)\u0001\s*(\p{Ll})/gu,(m,a,b)=>a+b.toUpperCase()).replace(/\u0001/g,"");
+  s=s.replace(/^, */gm,"").replace(/,\s*([,.;:!?])/g,"$1").replace(/ {2,}/g," ").replace(/ +\n/g,"\n").replace(/\n{3,}/g,"\n\n").trim();
+  return{text:s,changes:ch}}
+ const cl=x=>Math.max(0,Math.min(100,Math.round(x)));
+ function detect(t){const s=String(t||"");const words=s.match(/[\p{L}\p{N}'’-]+/gu)||[];const nw=Math.max(1,words.length);
+  const sents=s.split(/[.!?]+\s+|\n+/).map(x=>(x.match(/[\p{L}\p{N}'’-]+/gu)||[]).length).filter(x=>x>0);
+  let ry=70,cv=null;if(sents.length>=3){const m=sents.reduce((a,b)=>a+b,0)/sents.length;const sd=Math.sqrt(sents.reduce((a,b)=>a+(b-m)**2,0)/sents.length);cv=sd/m;ry=cl(20+(cv-0.2)/0.4*80)}
+  const nums=(s.match(/\d+(?:[.,]\d+)?/g)||[]).length;const names=(s.match(/(?<![.!?]\s|^|\n)\b[A-ZÀ-Ý][a-zà-ÿ]{2,}/gm)||[]).length;
+  const pr=cl(30+(nums+names)/nw*100*15);
+  const flags=[];
+  REP.forEach(([f])=>{const m=s.match(wre(f));if(m)flags.push({type:"mot",nom:`Formule creuse « ${f.trim()} »`,ext:m[0],fix:"Corrigé automatiquement par « Nettoyer »."})});
+  FLAG.forEach(([f,fix])=>{const m=s.match(wre(f));if(m)flags.push({type:"mot",nom:`Formule creuse « ${f} »`,ext:m[0],fix})});
+  const st=[];STRUCT.forEach(x=>{const ms=s.match(x.re)||[];ms.forEach(m=>st.push({type:"structure",nom:x.nom,ext:m.trim().slice(0,90),fix:x.fix}))});
+  const nMots=flags.length;const cli=cl(100-nMots/nw*100*35);
+  const fp=(s.match(INV)||[]).length+(s.match(/[—–’‘“”…]/g)||[]).length+(s.match(SEP)||[]).length;const emp=cl(100-fp/Math.max(1,s.length)*1000*25);
+  let vo=/\b(?:tu|ton|ta|tes|toi)\b|\bt['’]/i.test(s)?80:55;if(/\b(?:ça|t['’]as|y a|on)\b/i.test(s))vo+=10;vo=cl(vo-st.length*15);
+  const checks=[{k:"Rythme",v:ry,d:cv==null?"Texte trop court pour juger":`Variation de longueur des phrases : ${cv.toFixed(2)}`},{k:"Précision",v:pr,d:`${nums} chiffre(s) et ${names} nom(s) propre(s) pour ${nw} mots`},{k:"Clichés",v:cli,d:`${nMots} formule(s) creuse(s)`},{k:"Empreinte",v:emp,d:`${fp} marque(s) typographique(s) de texte généré`},{k:"Voix",v:vo,d:`${st.length} tournure(s) mécanique(s)${/\b(?:tu|ton|ta|tes|toi)\b/i.test(s)?", tutoiement présent":", pas de tutoiement"}`}];
+  const mean=checks.reduce((a,b)=>a+b.v,0)/checks.length,min=Math.min(...checks.map(c=>c.v));const overall=Math.round(0.6*mean+0.4*min);
+  const verdict=overall>=70&&min>=55?"Sonne humain":overall>=55?"À retoucher":"Sent l’IA";
+  return{checks,overall,verdict,flags:[...st,...flags]}}
+ return{clean,detect}})();
+
+// ---------- Améliorations reprises du Content Studio : formules et tendances, ce qui marche chez Etienne, passe anti-IA ----------
+const STORY_WIN_REMOVED=null;/*"3 astuces pour plaquer ton backflip comme un boss !","Rider, tu fais des squats lourds à la salle mais à chaque fois tu tombes : ton cervelet traite l'information 140 millisecondes trop lentement","L'erreur n°1 que font les riders avant la saison de ski","Tes genoux rentrent ? C'est déjà trop tard","Rider, on t'a dit de plier les genoux dans les bosses, et le problème c'est que tes ligaments croisés…","Les pros te cachent cet exercice bizarre qui donne 3x plus de puissance. Je balance tout…","On est le 10/10, donc je te donne le conseil 10/10 pour que tes genoux tiennent toute la saison"];
+const STORY_FLOP=["L'entraînement excentrique est la clé pour absorber les gros impacts sans te blesser","3 réflexes pour poser enfin tes réceptions","1 exercice, 6 variantes","Tier list : 10 exos prépa ski"];
+const HOOKMODES=[{id:"auto",label:"Auto"},{id:"tendance",label:"Tendance"},{id:"gagnant",label:"Mes gagnants"},{id:"classique",label:"Formule classique"},{id:"libre",label:"Libre"}];
+state.hook="auto";state.formula=null;
+*/
+const escS=t=>String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function pickFormula_REMOVED(){return null;
+ const v=(document.getElementById("vecu-in")||{}).value||"",hasV=!!v.trim(),hasE=!!getStudy();
+ const ok=b=>!(b.f==="v"&&!hasV)&&!(b.f==="e"&&!hasE);
+ const T=BIBLIO.filter(b=>b.t&&ok(b)),C=BIBLIO.filter(b=>!b.t&&ok(b));
+ const r=a=>a[Math.floor(Math.random()*a.length)];
+ let m=state.hook;if(m==="auto"){const x=Math.random();m=x<.5?"tendance":x<.8?"gagnant":"classique"}
+ if(m==="libre")return null;
+ if(m==="gagnant"){const w=r(STORY_WIN);return{src:"Mes gagnants",n:"Mécanique d’un de tes meilleurs hooks",m:`même mécanique que « ${w} », avec ce sujet et d’autres mots`}}
+ const b=r(m==="tendance"?T:C)||r(C);return{src:m==="tendance"?"Tendance":"Formule",n:b.n,m:b.m,x:b.x}}
+function storyBlock(){const v="";
+ const where=state.format==="single"?"La PREMIÈRE PHRASE de la story suit":"La question du sondage (s1) reprend l'angle de";
+ return `PAS D'ACCROCHE : pas d'intro, pas de teasing, pas de formule de hook. La première phrase donne directement l'info utile.\n`+
+ `RÈGLES STORY : une seule idée par story, lisible en 3 secondes, tu parles à UNE personne (tutoiement). Va droit à l'essentiel.\n`+
+ `ÉTUDES : ne cite JAMAIS d'étude dans le texte (pas d'auteur, d'année, de revue, de PubMed, pas de « une étude montre »). Donne seulement l'info qu'elle apporte, dite simplement.\n`+
+ `CHIFFRES : aucun chiffre ni pourcentage en dehors de la base scientifique fournie ; sans base, reste sur des mécanismes établis, sans chiffre.\n`+
+ (v?`VÉCU RÉEL (seule anecdote utilisable) : ${v}\n`:"N’invente aucun client, résultat ni anecdote.\n")+
+ `STYLE HUMAIN (passe anti-IA) : aucun tiret cadratin (—), pas de « Ce n’est pas X, c’est Y », pas de « Pas X. Y. » en phrases hachées, pas de question rhétorique seule (« Le résultat ? »), pas de rafale de mots isolés (« Gratuit. Immédiat. Efficace. »), pas de formules creuses (crucial, essentiel, véritable, game changer, levier, ça change tout, n’hésite pas à). Varie la longueur des phrases, écris comme on parle.\n`}
+const buildPrompt0=buildPrompt;
+buildPrompt=function(subject){let p=buildPrompt0(subject).replace("scientifique avec chiffres et mecanismes physiologiques precis","scientifique avec mecanismes physiologiques precis (chiffres seulement s ils viennent de la base scientifique fournie)");const k=p.indexOf("\n");return p.slice(0,k+1)+storyBlock()+p.slice(k+1)+(state.format==="bloc"?"\nFORMAT DE SORTIE : UN SEUL objet JSON, rien avant, rien après. Pas de note, pas de commentaire, pas de deuxième version : vérifie les longueurs AVANT d’écrire (s1 : 8 à 14 mots + les options ; s3 : 12 mots max).":"\nFORMAT DE SORTIE : uniquement le texte de la story, sans guillemets, sans note ni commentaire.")};
+const vcolS=v=>v>=70?"#4ade80":v>=55?"#fbbf24":"#f87171";
+function humanBox(i){const t=window._txts[i],r=HUMAN.detect(t),ch=(window._chg||[])[i]||[];
+ return `<div style="margin:0 14px 12px;padding:10px 12px;border:1px solid #1e1e1e;border-radius:10px;font-size:11px;line-height:1.5;color:#8a9a99">
+ <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:6px"><span style="color:#009691;font-weight:700;letter-spacing:.1em;text-transform:uppercase">Anti-IA</span><span style="color:${vcolS(r.overall)};font-weight:700">${r.overall}/100 · ${escS(r.verdict)}</span></div>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px 12px">${r.checks.map(c=>`<span>${escS(c.k)} <b style="color:${vcolS(c.v)}">${c.v}</b></span>`).join("")}</div>
+ ${ch.length?`<div style="margin-top:6px">Nettoyé : ${escS(ch.join(" · "))}</div>`:""}
+ ${r.flags.length?`<ul style="margin:6px 0 0 16px">${r.flags.map(f=>`<li>${escS(f.nom)} : « ${escS(f.ext)} »</li>`).join("")}</ul><button class="pill" id="rw${i}" onclick="rewriteStory(${i})" style="margin-top:8px;font-size:11px">Réécrire les passages signalés</button>`:`<div style="margin-top:6px">Aucune tournure signalée.</div>`}</div>`}
+async function rewriteStory(i){const b=document.getElementById("rw"+i),t=window._txts[i],r=HUMAN.detect(t);if(!r.flags.length)return;
+ if(b){b.disabled=true;b.textContent="Réécriture…"}
+ try{let out=await callClaude(`Tu relis le texte d'une story Instagram d'Etienne (prépa physique des riders). Réécris UNIQUEMENT les passages signalés pour qu'ils sonnent comme un humain qui parle, en gardant le sens exact et la même longueur. Tout le reste reste identique, retours à la ligne compris. Pas d'emoji.\nPASSAGES SIGNALÉS :\n${r.flags.map(f=>`- ${f.nom} : « ${f.ext} » → ${f.fix}`).join("\n")}\nTEXTE :\n${t}\n\nRéponds uniquement avec le texte corrigé.`);
+  out=HUMAN.clean(out).text;if(!out)throw new Error("réponse vide");
+  const m=window._meta[i];const url=await makeStory(out,m.type,state.sport,m.idx,m.photo,state.structure);
+  window._res[i].text=out;window._res[i].url=url;renderResults(window._res)}
+ catch(e){showErr("Réécriture impossible : "+e.message);if(b){b.disabled=false;b.textContent="Réécrire les passages signalés"}}}
+const renderResults0=renderResults;
+renderResults=function(results){window._res=results;window._meta=results.map(r=>({type:r.type,idx:r.idx,photo:r.photo}));window._chg=results.map(r=>r.ch||[]);renderResults0(results);
+ results.forEach((r,i)=>{const tx=document.getElementById("tx"+i);if(tx){tx.insertAdjacentHTML("afterend",humanBox(i));if(r.type)tx.insertAdjacentHTML("afterend",`<div style="padding:0 14px 10px"><button class="pill" id="rg${i}" onclick="regenStory(${i})" style="width:100%;border-radius:10px;font-size:12px">Régénérer cette story</button></div>`)}})};
+
+// ---------- Lecture robuste de la réponse : un seul JSON, sans note ni version corrigée ----------
+function jsonObjects(t){const out=[];let d=0,st=-1,inS=false,esc=false;
+ for(let i=0;i<t.length;i++){const c=t[i];
+  if(inS){if(esc)esc=false;else if(c==="\\")esc=true;else if(c==='"')inS=false;continue}
+  if(c==='"'){if(d>0)inS=true;continue}
+  if(c==="{"){if(d===0)st=i;d++}else if(c==="}"&&d>0){d--;if(d===0&&st>=0){out.push(t.slice(st,i+1));st=-1}}}
+ return out}
+const cutNote=x=>String(x||"").split(/\n?\s*(?:Note\s*:|Remarque\s*:|Version corrigée|Voici la version)/i)[0].replace(/["}\s]+$/,"").trim();
+parseStories=function(raw){const t=String(raw).split("\x60\x60\x60json").join("").split("\x60\x60\x60").join("");
+ const objs=jsonObjects(t).map(o=>{try{return JSON.parse(o)}catch(e){return null}}).filter(o=>o&&o.s1&&o.s2&&o.s3);
+ if(!objs.length)throw new Error("Réponse illisible, régénère.");
+ const o=objs[objs.length-1];return{s1:cutNote(o.s1),s2:cutNote(String(o.s2).replace(/\\n/g,"\n")),s3:cutNote(o.s3)}};
+const storyOk=s=>s.every(x=>x&&x.text&&!/[{}]|"s[123]"\s*:|Note\s*:/.test(x.text))&&(state.format!=="bloc"||(s[0].text.split(/\s+/).length<=28&&s[2].text.split(/\s+/).length<=20));
+const callClaude0=callClaude;
+callClaude=async function(prompt){let r=await callClaude0(prompt);
+ if(state.format==="single"&&/^Tu es Etienne/.test(prompt)){r=cutNote(r).replace(/^["«\s]+|["»\s]+$/g,"")}
+ if(state.format==="bloc"&&/^Tu es Etienne/.test(prompt)){let ok=false;try{const j=parseStories(r);ok=storyOk([{text:j.s1},{text:j.s2},{text:j.s3}])}catch(e){}
+  if(!ok){r=await callClaude0(prompt+"\n\nATTENTION : ta réponse précédente n’était pas valide. Renvoie UN SEUL objet JSON {\"s1\",\"s2\",\"s3\"}, rien avant, rien après, sans note, sans version corrigée.")}}
+ return r};
+
+// ---------- Régénérer une seule story du bloc ----------
+async function regenStory(i){
+ const R=window._res;if(!R||!R[i])return;
+ const b=document.getElementById("rg"+i);if(b){b.disabled=true;b.textContent="Régénération…"}
+ const role=["s1","s2","s3"][R[i].idx];
+ const desc={s1:"la story 1 (sondage) : une question de 8 a 14 mots, puis les options courtes (1 a 3 mots) entre parentheses a la fin, separees par / , sans emoji",s2:"la story 2 (reponse au sondage) : ligne 1 = la reponse en 4 a 10 mots qui reprend les mots de l option gagnante, puis un retour a la ligne, puis l explication",s3:"la story 3 (CTA) : une phrase de 12 mots maximum, sans emoji, sans ecrire DM"}[role];
+ const ctx=R.map((r,k)=>"Story "+(k+1)+" : "+r.text).join("\n");
+ try{
+  let p=buildPrompt(state.lastSubject||getSubject());
+  p+="\n\nLE BLOC EXISTE DEJA :\n"+ctx+"\n\nRecris UNIQUEMENT "+desc+", avec une autre formulation, en gardant le lien avec les deux autres stories"+(role==="s1"?" (la story 2 doit toujours repondre a ta question : garde la meme bonne reponse parmi les options)":"")+". Ignore le format JSON demande plus haut : reponds uniquement avec le texte de cette story, sans guillemets, sans note.";
+  let out=await callClaude0(p);
+  out=cutNote(String(out||"").replace(/\\n/g,"\n")).replace(/^["«\s]+|["»\s]+$/g,"");
+  const h=HUMAN.clean(out);if(!h.text)throw new Error("réponse vide");
+  const url=await makeStory(h.text,R[i].type,state.sport,R[i].idx,R[i].photo,state.structure);
+  R[i].text=h.text;R[i].url=url;R[i].ch=h.changes;renderResults(R);
+ }catch(e){showErr("Régénération impossible : "+e.message);if(b){b.disabled=false;b.textContent="Régénérer cette story"}}
+}
+
+</script>
+</body>
+</html>
+</body></html>
