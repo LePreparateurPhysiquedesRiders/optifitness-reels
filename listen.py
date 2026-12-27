@@ -18,7 +18,13 @@ def load(p, sr):
 
 
 def tags(m, sr):
-    s = AT.create_stream(); s.accept_waveform(sr, m); return {e.name: float(e.prob) for e in AT.compute(s)}
+    # Le modèle n'accepte que ~10 s à la fois : on analyse par tranches de 9 s et on garde la moyenne (le maximum pour les défauts).
+    P = []; L = 9 * sr
+    for i in range(0, max(1, len(m)), L):
+        x = m[i:i + L]
+        if i and len(x) < sr: break
+        s = AT.create_stream(); s.accept_waveform(sr, x); P.append({e.name: float(e.prob) for e in AT.compute(s)})
+    return {k: (max if k in DEFECTS else lambda v: sum(v) / len(P))([q.get(k, 0) for q in P]) for k in set().union(*P)}
 
 
 def balance(p):

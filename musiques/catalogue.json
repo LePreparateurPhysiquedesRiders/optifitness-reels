@@ -1,0 +1,153 @@
+[
+ {
+  "id": "01",
+  "fichier": "01_poudreuse_drum_and_bass.mp3",
+  "bpm": 174,
+  "formats": [
+   "voix_off",
+   "trick"
+  ],
+  "mots": "ski snowboard poudreuse freeride vitesse descente virage rapide"
+ },
+ {
+  "id": "02",
+  "fichier": "02_gros_jump_trap.mp3",
+  "bpm": 150,
+  "formats": [
+   "trick",
+   "court"
+  ],
+  "mots": "jump kicker saut backflip cork rotation 360 big air reception impact"
+ },
+ {
+  "id": "03",
+  "fichier": "03_nuit_phonk.mp3",
+  "bpm": 130,
+  "formats": [
+   "trick",
+   "court"
+  ],
+  "mots": "nuit urbain rail street skate bmx sombre attitude"
+ },
+ {
+  "id": "04",
+  "fichier": "04_park_punk_rock.mp3",
+  "bpm": 168,
+  "formats": [
+   "trick",
+   "court"
+  ],
+  "mots": "snowpark park skate trottinette slopestyle fun equipe potes freestyle"
+ },
+ {
+  "id": "05",
+  "fichier": "05_big_beat.mp3",
+  "bpm": 128,
+  "formats": [
+   "trick",
+   "court"
+  ],
+  "mots": "vtt mtb descente bike rail bosses energie rock"
+ },
+ {
+  "id": "06",
+  "fichier": "06_salle_industriel.mp3",
+  "bpm": 140,
+  "formats": [
+   "exos",
+   "court"
+  ],
+  "mots": "salle exercice squat force puissance pliometrie musculation intense gainage"
+ },
+ {
+  "id": "07",
+  "fichier": "07_sommet_epique.mp3",
+  "bpm": 90,
+  "formats": [
+   "facecam",
+   "voix_off"
+  ],
+  "mots": "montagne sommet epique objectif defi competition progression intro grandiose"
+ },
+ {
+  "id": "08",
+  "fichier": "08_tension_science.mp3",
+  "bpm": 100,
+  "formats": [
+   "voix_off",
+   "facecam"
+  ],
+  "mots": "etude science erreur blessure genou probleme prevention fatigue tension cause risque"
+ },
+ {
+  "id": "09",
+  "fichier": "09_coucher_soleil.mp3",
+  "bpm": 123,
+  "formats": [
+   "voix_off",
+   "facecam"
+  ],
+  "mots": "surf wakeboard ete coucher soleil retro lifestyle voyage mer"
+ },
+ {
+  "id": "10",
+  "fichier": "10_techno_melodique.mp3",
+  "bpm": 124,
+  "formats": [
+   "voix_off",
+   "exos"
+  ],
+  "mots": "endurance cardio cuisses journee rythme regulier vitesse technique"
+ },
+ {
+  "id": "11",
+  "fichier": "11_halftime_lourd.mp3",
+  "bpm": 86,
+  "formats": [
+   "voix_off",
+   "trick"
+  ],
+  "mots": "ralenti slow motion reception lourd absorption excentrique atterrissage",
+  "flou": true
+ },
+ {
+  "id": "12",
+  "fichier": "12_apres_ski_lofi.mp3",
+  "bpm": 84,
+  "formats": [
+   "facecam",
+   "voix_off"
+  ],
+  "mots": "recuperation mobilite etirement sommeil repos echauffement calme conseil explication"
+ },
+ {
+  "id": "13",
+  "fichier": "13_garage_nerveux.mp3",
+  "bpm": 134,
+  "formats": [
+   "trick",
+   "court"
+  ],
+  "mots": "urbain skate trottinette bmx street reactivite coordination appuis rapide"
+ },
+ {
+  "id": "14",
+  "fichier": "14_rap_motivation.mp3",
+  "bpm": 92,
+  "formats": [
+   "exos",
+   "facecam"
+  ],
+  "mots": "motivation entrainement athlete mental programme discipline saison preparation"
+ },
+ {
+  "id": "15",
+  "fichier": "15_indie_grand_air.mp3",
+  "bpm": 120,
+  "formats": [
+   "voix_off",
+   "facecam"
+  ],
+  "mots": "grand air liberte debutant premier plaisir aventure printemps positif astuces"
+ }
+]
